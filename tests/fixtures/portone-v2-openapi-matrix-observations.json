@@ -3,8 +3,8 @@
     "boundary": "https://api.portone.io",
     "operationCount": 196,
     "observedCount": 196,
-    "controlledFailureCount": 195,
-    "successCount": 1,
+    "controlledFailureCount": 181,
+    "successCount": 15,
     "missingOperations": [],
     "operations": {
         "getB2bBulkTaxInvoice": {
@@ -15,7 +15,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 91.9
+            "elapsedMilliseconds": 50.2
         },
         "getB2bBusinessInfos": {
             "client": "Cable8mm\\PortonePhp\\Client\\CompanyClient",
@@ -25,7 +25,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 89.5
+            "elapsedMilliseconds": 61.9
         },
         "getB2bCounterpartyCertificateRegistrationUrl": {
             "client": "Cable8mm\\PortonePhp\\Client\\CounterpartyClient",
@@ -35,7 +35,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 57.7
+            "elapsedMilliseconds": 32.9
         },
         "validateB2bCounterpartyCertificate": {
             "client": "Cable8mm\\PortonePhp\\Client\\CounterpartyClient",
@@ -45,7 +45,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 20.1
+            "elapsedMilliseconds": 12.9
         },
         "getB2bCounterpartyCertificate": {
             "client": "Cable8mm\\PortonePhp\\Client\\CounterpartyClient",
@@ -55,7 +55,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 403,
             "errorType": "B2B_NOT_ENABLED",
-            "elapsedMilliseconds": 80.2
+            "elapsedMilliseconds": 42.8
         },
         "getB2bCounterparty": {
             "client": "Cable8mm\\PortonePhp\\Client\\CounterpartyClient",
@@ -65,7 +65,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 403,
             "errorType": "B2B_NOT_ENABLED",
-            "elapsedMilliseconds": 50.4
+            "elapsedMilliseconds": 49.4
         },
         "deleteB2bCounterparty": {
             "client": "Cable8mm\\PortonePhp\\Client\\CounterpartyClient",
@@ -75,7 +75,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.5
+            "elapsedMilliseconds": 38.2
         },
         "updateB2bCounterparty": {
             "client": "Cable8mm\\PortonePhp\\Client\\CounterpartyClient",
@@ -85,17 +85,17 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 50.2
+            "elapsedMilliseconds": 35.8
         },
         "getB2bCounterparties": {
             "client": "Cable8mm\\PortonePhp\\Client\\CounterpartyClient",
             "method": "GET",
             "path": "/b2b/counterparties",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 50.1
+            "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
+            "statusCode": 403,
+            "errorType": "B2B_NOT_ENABLED",
+            "elapsedMilliseconds": 44
         },
         "createB2bCounterparty": {
             "client": "Cable8mm\\PortonePhp\\Client\\CounterpartyClient",
@@ -105,7 +105,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 49.7
+            "elapsedMilliseconds": 43.1
         },
         "createB2bFileUploadUrl": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -115,17 +115,17 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 50.4
+            "elapsedMilliseconds": 38.5
         },
         "downloadB2bTaxInvoicesSheet": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
             "method": "GET",
             "path": "/b2b/tax-invoices-sheet",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 49.4
+            "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
+            "statusCode": 406,
+            "errorType": null,
+            "elapsedMilliseconds": 38.3
         },
         "updateB2bTaxInvoiceDraft": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -135,7 +135,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 40.3
+            "elapsedMilliseconds": 37.7
         },
         "draftB2bTaxInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -145,7 +145,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 40
+            "elapsedMilliseconds": 40.9
         },
         "issueB2bTaxInvoiceImmediately": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -155,7 +155,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 39.8
+            "elapsedMilliseconds": 41.9
         },
         "requestB2bTaxInvoiceReverseIssuance": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -165,7 +165,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 40.2
+            "elapsedMilliseconds": 38.7
         },
         "attachB2bTaxInvoiceFile": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -175,7 +175,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.5
+            "elapsedMilliseconds": 53.4
         },
         "deleteB2bTaxInvoiceAttachment": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -185,7 +185,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 403,
             "errorType": "B2B_NOT_ENABLED",
-            "elapsedMilliseconds": 70
+            "elapsedMilliseconds": 48.4
         },
         "getB2bTaxInvoiceAttachments": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -195,7 +195,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 403,
             "errorType": "B2B_NOT_ENABLED",
-            "elapsedMilliseconds": 60.1
+            "elapsedMilliseconds": 58.4
         },
         "cancelB2bTaxInvoiceIssuance": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -205,7 +205,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40.1
+            "elapsedMilliseconds": 38.8
         },
         "cancelB2bTaxInvoiceRequest": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -215,7 +215,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.7
+            "elapsedMilliseconds": 31.8
         },
         "issueB2bTaxInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -225,7 +225,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40.2
+            "elapsedMilliseconds": 31.8
         },
         "getB2bTaxInvoicePdfDownloadUrl": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -235,7 +235,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 403,
             "errorType": "B2B_NOT_ENABLED",
-            "elapsedMilliseconds": 49.9
+            "elapsedMilliseconds": 46.4
         },
         "getB2bTaxInvoicePopupUrl": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -245,7 +245,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 403,
             "errorType": "B2B_NOT_ENABLED",
-            "elapsedMilliseconds": 50.2
+            "elapsedMilliseconds": 47.3
         },
         "getB2bTaxInvoicePrintUrl": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -255,7 +255,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 403,
             "errorType": "B2B_NOT_ENABLED",
-            "elapsedMilliseconds": 79.7
+            "elapsedMilliseconds": 51.3
         },
         "refuseB2bTaxInvoiceRequest": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -265,7 +265,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40.2
+            "elapsedMilliseconds": 38.7
         },
         "requestB2bTaxInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -275,7 +275,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.8
+            "elapsedMilliseconds": 40.1
         },
         "sendToNtsB2bTaxInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -285,7 +285,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 50.1
+            "elapsedMilliseconds": 39.7
         },
         "getB2bTaxInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -295,7 +295,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 403,
             "errorType": "B2B_NOT_ENABLED",
-            "elapsedMilliseconds": 60
+            "elapsedMilliseconds": 40.1
         },
         "deleteB2bTaxInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
@@ -305,17 +305,17 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40.1
+            "elapsedMilliseconds": 39.8
         },
         "getB2bTaxInvoices": {
             "client": "Cable8mm\\PortonePhp\\Client\\TaxInvoiceClient",
             "method": "GET",
             "path": "/b2b/tax-invoices",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 49.5
+            "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
+            "statusCode": 403,
+            "errorType": "B2B_NOT_ENABLED",
+            "elapsedMilliseconds": 50
         },
         "getBankInfos": {
             "client": "Cable8mm\\PortonePhp\\Client\\CommonClient",
@@ -323,17 +323,15 @@
             "path": "/banks",
             "status": "success",
             "resultType": "Cable8mm\\PortonePhp\\Model\\GetBankInfosResponse",
-            "elapsedMilliseconds": 97.1
+            "elapsedMilliseconds": 73.5
         },
         "getBillingKeyInfos": {
             "client": "Cable8mm\\PortonePhp\\Client\\BillingKeyClient",
             "method": "GET",
             "path": "/billing-keys",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 72.8
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetBillingKeyInfosResponse",
+            "elapsedMilliseconds": 103.1
         },
         "issueBillingKey": {
             "client": "Cable8mm\\PortonePhp\\Client\\BillingKeyClient",
@@ -343,7 +341,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 50
+            "elapsedMilliseconds": 43.5
         },
         "confirmBillingKey": {
             "client": "Cable8mm\\PortonePhp\\Client\\BillingKeyClient",
@@ -353,7 +351,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 50.2
+            "elapsedMilliseconds": 40
         },
         "confirmBillingKeyIssueAndPay": {
             "client": "Cable8mm\\PortonePhp\\Client\\BillingKeyClient",
@@ -363,7 +361,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 40.2
+            "elapsedMilliseconds": 40
         },
         "getBillingKeyInfo": {
             "client": "Cable8mm\\PortonePhp\\Client\\BillingKeyClient",
@@ -373,7 +371,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 50.4
+            "elapsedMilliseconds": 40
         },
         "deleteBillingKey": {
             "client": "Cable8mm\\PortonePhp\\Client\\BillingKeyClient",
@@ -383,17 +381,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.5
+            "elapsedMilliseconds": 40.1
         },
         "getCashReceipts": {
             "client": "Cable8mm\\PortonePhp\\Client\\CashReceiptClient",
             "method": "GET",
             "path": "/cash-receipts",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 79.7
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetCashReceiptsResponse",
+            "elapsedMilliseconds": 530.6
         },
         "issueCashReceipt": {
             "client": "Cable8mm\\PortonePhp\\Client\\CashReceiptClient",
@@ -403,7 +399,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 50
+            "elapsedMilliseconds": 39.1
         },
         "evaluateCheckoutProfile": {
             "client": "Cable8mm\\PortonePhp\\Client\\CheckoutClient",
@@ -413,17 +409,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 80.1
+            "elapsedMilliseconds": 70.1
         },
         "getSubscriptionCustomers": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionCustomerClient",
             "method": "GET",
             "path": "/customers",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 79.6
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionCustomersResponse",
+            "elapsedMilliseconds": 101.1
         },
         "createSubscriptionCustomer": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionCustomerClient",
@@ -433,7 +427,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 52.3
+            "elapsedMilliseconds": 39.5
         },
         "getSubscriptionCustomer": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionCustomerClient",
@@ -443,7 +437,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnrecognizedResponseException",
             "statusCode": 200,
             "errorType": null,
-            "elapsedMilliseconds": 74.9
+            "elapsedMilliseconds": 60.8
         },
         "updateSubscriptionCustomer": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionCustomerClient",
@@ -453,7 +447,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 43.8
+            "elapsedMilliseconds": 38.5
         },
         "getSubscriptionCustomerInvoices": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionCustomerClient",
@@ -463,7 +457,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": "SUBSCRIPTION_CUSTOMER_NOT_FOUND",
-            "elapsedMilliseconds": 69.5
+            "elapsedMilliseconds": 50.1
         },
         "revokeSubscriptionCustomerPaymentMethod": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionCustomerClient",
@@ -473,7 +467,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 21
+            "elapsedMilliseconds": 20
         },
         "getSubscriptionCustomerSubscriptions": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionCustomerClient",
@@ -483,17 +477,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": "SUBSCRIPTION_CUSTOMER_NOT_FOUND",
-            "elapsedMilliseconds": 68.8
+            "elapsedMilliseconds": 49.9
         },
         "getSubscriptionDiscounts": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionDiscountClient",
             "method": "GET",
             "path": "/discounts",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 100.6
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionDiscountsResponse",
+            "elapsedMilliseconds": 92.2
         },
         "createSubscriptionDiscount": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionDiscountClient",
@@ -503,7 +495,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 49.3
+            "elapsedMilliseconds": 47.9
         },
         "getSubscriptionDiscount": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionDiscountClient",
@@ -513,7 +505,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnrecognizedResponseException",
             "statusCode": 200,
             "errorType": null,
-            "elapsedMilliseconds": 74
+            "elapsedMilliseconds": 61.3
         },
         "updateSubscriptionDiscount": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionDiscountClient",
@@ -523,7 +515,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 46.4
+            "elapsedMilliseconds": 38.5
         },
         "archiveSubscriptionDiscount": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionDiscountClient",
@@ -533,7 +525,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 50.6
+            "elapsedMilliseconds": 40
         },
         "unarchiveSubscriptionDiscount": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionDiscountClient",
@@ -543,7 +535,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 38.6
+            "elapsedMilliseconds": 39.8
         },
         "confirmIdentityVerification": {
             "client": "Cable8mm\\PortonePhp\\Client\\IdentityVerificationClient",
@@ -553,7 +545,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 80.2
+            "elapsedMilliseconds": 71.8
         },
         "resendIdentityVerification": {
             "client": "Cable8mm\\PortonePhp\\Client\\IdentityVerificationClient",
@@ -563,7 +555,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.6
+            "elapsedMilliseconds": 38.6
         },
         "sendIdentityVerification": {
             "client": "Cable8mm\\PortonePhp\\Client\\IdentityVerificationClient",
@@ -573,7 +565,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40.1
+            "elapsedMilliseconds": 41.1
         },
         "getIdentityVerification": {
             "client": "Cable8mm\\PortonePhp\\Client\\IdentityVerificationClient",
@@ -583,27 +575,25 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\ForbiddenException",
             "statusCode": 403,
             "errorType": "FORBIDDEN",
-            "elapsedMilliseconds": 42.2
+            "elapsedMilliseconds": 60.9
         },
         "getIdentityVerifications": {
             "client": "Cable8mm\\PortonePhp\\Client\\IdentityVerificationClient",
             "method": "GET",
             "path": "/identity-verifications",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 47.9
+            "exception": "Cable8mm\\PortonePhp\\Exception\\ForbiddenException",
+            "statusCode": 403,
+            "errorType": "FORBIDDEN",
+            "elapsedMilliseconds": 47.8
         },
         "getSubscriptionInvoiceEmailTemplates": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceEmailTemplateClient",
             "method": "GET",
             "path": "/invoice-email-templates",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 69.7
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionInvoiceEmailTemplatesResponse",
+            "elapsedMilliseconds": 94.4
         },
         "createSubscriptionInvoiceEmailTemplate": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceEmailTemplateClient",
@@ -613,7 +603,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 40.3
+            "elapsedMilliseconds": 35.7
         },
         "getSubscriptionInvoiceEmailTemplate": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceEmailTemplateClient",
@@ -623,7 +613,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnrecognizedResponseException",
             "statusCode": 200,
             "errorType": null,
-            "elapsedMilliseconds": 60.5
+            "elapsedMilliseconds": 50.7
         },
         "deleteSubscriptionInvoiceEmailTemplate": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceEmailTemplateClient",
@@ -633,7 +623,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.4
+            "elapsedMilliseconds": 39.1
         },
         "updateSubscriptionInvoiceEmailTemplate": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceEmailTemplateClient",
@@ -643,7 +633,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40
+            "elapsedMilliseconds": 29.9
         },
         "activateSubscriptionInvoiceEmailTemplate": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceEmailTemplateClient",
@@ -653,7 +643,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40.1
+            "elapsedMilliseconds": 39.9
         },
         "deactivateSubscriptionInvoiceEmailTemplate": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceEmailTemplateClient",
@@ -663,17 +653,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40.9
+            "elapsedMilliseconds": 40.3
         },
         "getSubscriptionInvoicesAll": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceClient",
             "method": "GET",
             "path": "/invoices",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 69.2
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionInvoicesAllResponse",
+            "elapsedMilliseconds": 90.3
         },
         "createSubscriptionInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceClient",
@@ -683,17 +671,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 39.7
+            "elapsedMilliseconds": 40
         },
         "getSubscriptionInvoiceStats": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceClient",
             "method": "GET",
             "path": "/invoices-stats",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 39.3
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionInvoiceStatsResponse",
+            "elapsedMilliseconds": 60.8
         },
         "cancelSubscriptionInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceClient",
@@ -703,7 +689,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 31.4
+            "elapsedMilliseconds": 48.5
         },
         "regenerateSubscriptionInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceClient",
@@ -713,7 +699,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 35.5
+            "elapsedMilliseconds": 40.3
         },
         "retrySubscriptionInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceClient",
@@ -723,7 +709,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 31.6
+            "elapsedMilliseconds": 39.4
         },
         "settleSubscriptionInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceClient",
@@ -733,7 +719,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 31.3
+            "elapsedMilliseconds": 42.1
         },
         "getSubscriptionInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionInvoiceClient",
@@ -743,7 +729,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnrecognizedResponseException",
             "statusCode": 200,
             "errorType": null,
-            "elapsedMilliseconds": 58.6
+            "elapsedMilliseconds": 71.1
         },
         "getKakaopayPaymentOrder": {
             "client": "Cable8mm\\PortonePhp\\Client\\PgSpecificClient",
@@ -753,7 +739,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 52.7
+            "elapsedMilliseconds": 87.3
         },
         "loginViaApiSecret": {
             "client": "Cable8mm\\PortonePhp\\Client\\AuthClient",
@@ -763,17 +749,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 55.3
+            "elapsedMilliseconds": 70.2
         },
         "getAllPaymentEventsByCursor": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
             "method": "GET",
             "path": "/payment-events-by-cursor",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 58.9
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetAllPaymentEventsByCursorResponse",
+            "elapsedMilliseconds": 235.8
         },
         "getPgCardPromotions": {
             "client": "Cable8mm\\PortonePhp\\Client\\AdditionalFeatureClient",
@@ -783,7 +767,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 56.3
+            "elapsedMilliseconds": 73.8
         },
         "getPaymentReconciliationSettlementVatReport": {
             "client": "Cable8mm\\PortonePhp\\Client\\ReconciliationClient",
@@ -793,7 +777,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 61.2
+            "elapsedMilliseconds": 80.1
         },
         "getPaymentReconciliationTransactionVatReport": {
             "client": "Cable8mm\\PortonePhp\\Client\\ReconciliationClient",
@@ -803,7 +787,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 41.5
+            "elapsedMilliseconds": 39.9
         },
         "getPaymentSchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentScheduleClient",
@@ -813,27 +797,23 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 57.7
+            "elapsedMilliseconds": 71.3
         },
         "getPaymentSchedules": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentScheduleClient",
             "method": "GET",
             "path": "/payment-schedules",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 42
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetPaymentSchedulesResponse",
+            "elapsedMilliseconds": 1144.9
         },
         "revokePaymentSchedules": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentScheduleClient",
             "method": "DELETE",
             "path": "/payment-schedules",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 32.3
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\RevokePaymentSchedulesResponse",
+            "elapsedMilliseconds": 70.5
         },
         "createPaymentSession": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentSessionClient",
@@ -843,7 +823,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 51.5
+            "elapsedMilliseconds": 59.4
         },
         "getPaymentSession": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentSessionClient",
@@ -853,7 +833,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 41.7
+            "elapsedMilliseconds": 40.9
         },
         "closePaymentSession": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentSessionClient",
@@ -863,17 +843,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 32
+            "elapsedMilliseconds": 37.6
         },
         "getAllPaymentsByCursor": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
             "method": "GET",
             "path": "/payments-by-cursor",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 29.5
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetAllPaymentsByCursorResponse",
+            "elapsedMilliseconds": 107.9
         },
         "payWithBillingKey": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -883,7 +861,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 34.6
+            "elapsedMilliseconds": 43.6
         },
         "cancelPayment": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -893,7 +871,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 32.6
+            "elapsedMilliseconds": 34.6
         },
         "stopPaymentCancellation": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -903,7 +881,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 10.6
+            "elapsedMilliseconds": 21
         },
         "capturePayment": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -913,7 +891,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 41.6
+            "elapsedMilliseconds": 39.8
         },
         "cancelCashReceiptByPaymentId": {
             "client": "Cable8mm\\PortonePhp\\Client\\CashReceiptClient",
@@ -923,7 +901,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 44.7
+            "elapsedMilliseconds": 30.7
         },
         "getCashReceiptByPaymentId": {
             "client": "Cable8mm\\PortonePhp\\Client\\CashReceiptClient",
@@ -933,7 +911,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": "PAYMENT_NOT_FOUND",
-            "elapsedMilliseconds": 76.6
+            "elapsedMilliseconds": 82.6
         },
         "confirmPayment": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -943,7 +921,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 30
+            "elapsedMilliseconds": 51.1
         },
         "confirmEscrow": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -953,7 +931,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 13
+            "elapsedMilliseconds": 13.8
         },
         "applyEscrowLogistics": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -963,7 +941,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 8.6
+            "elapsedMilliseconds": 13.7
         },
         "modifyEscrowLogistics": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -973,7 +951,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 10.5
+            "elapsedMilliseconds": 26.9
         },
         "payInstantly": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -983,7 +961,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 38.8
+            "elapsedMilliseconds": 42
         },
         "preRegisterPayment": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -993,7 +971,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 31.6
+            "elapsedMilliseconds": 47.6
         },
         "registerStoreReceipt": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -1003,7 +981,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 30.7
+            "elapsedMilliseconds": 40.4
         },
         "resendWebhook": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -1013,7 +991,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 28.3
+            "elapsedMilliseconds": 46.7
         },
         "createPaymentSchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentScheduleClient",
@@ -1023,7 +1001,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.5
+            "elapsedMilliseconds": 40.8
         },
         "getPaymentTransactions": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -1033,7 +1011,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": "PAYMENT_NOT_FOUND",
-            "elapsedMilliseconds": 84.1
+            "elapsedMilliseconds": 73.6
         },
         "closeVirtualAccount": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -1043,7 +1021,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 9.8
+            "elapsedMilliseconds": 27.1
         },
         "getPayment": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
@@ -1053,17 +1031,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 32.2
+            "elapsedMilliseconds": 45
         },
         "getPayments": {
             "client": "Cable8mm\\PortonePhp\\Client\\PaymentClient",
             "method": "GET",
             "path": "/payments",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 33.4
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetPaymentsResponse",
+            "elapsedMilliseconds": 140.4
         },
         "confirmPaymentwallDelivery": {
             "client": "Cable8mm\\PortonePhp\\Client\\PgSpecificClient",
@@ -1073,17 +1049,17 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 34.1
+            "elapsedMilliseconds": 57.7
         },
         "getPlatformAccountTransfers": {
             "client": "Cable8mm\\PortonePhp\\Client\\AccountTransferClient",
             "method": "GET",
             "path": "/platform/account-transfers",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 48
+            "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
+            "statusCode": 403,
+            "errorType": "PLATFORM_NOT_ENABLED",
+            "elapsedMilliseconds": 99
         },
         "archivePlatformAdditionalFeePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1093,7 +1069,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 60.4
+            "elapsedMilliseconds": 98.7
         },
         "recoverPlatformAdditionalFeePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1103,7 +1079,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 33.1
+            "elapsedMilliseconds": 51.6
         },
         "getPlatformAdditionalFeePolicySchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1113,7 +1089,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 151.6
+            "elapsedMilliseconds": 130.2
         },
         "rescheduleAdditionalFeePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1123,7 +1099,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 38.4
+            "elapsedMilliseconds": 39.7
         },
         "scheduleAdditionalFeePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1133,7 +1109,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 36.2
+            "elapsedMilliseconds": 48.8
         },
         "cancelPlatformAdditionalFeePolicySchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1143,7 +1119,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 36.4
+            "elapsedMilliseconds": 39.9
         },
         "getPlatformAdditionalFeePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1153,7 +1129,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 77.4
+            "elapsedMilliseconds": 50.4
         },
         "updatePlatformAdditionalFeePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1163,17 +1139,17 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 41.8
+            "elapsedMilliseconds": 38
         },
         "getPlatformAdditionalFeePolicies": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
             "method": "GET",
             "path": "/platform/additional-fee-policies",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 36
+            "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
+            "statusCode": 403,
+            "errorType": "PLATFORM_NOT_ENABLED",
+            "elapsedMilliseconds": 89.3
         },
         "createPlatformAdditionalFeePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1183,7 +1159,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 34.4
+            "elapsedMilliseconds": 65.2
         },
         "getPlatformAccountHolder": {
             "client": "Cable8mm\\PortonePhp\\Client\\AccountClient",
@@ -1193,27 +1169,27 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 28.6
+            "elapsedMilliseconds": 76.4
         },
         "getPlatformBulkAccountTransfers": {
             "client": "Cable8mm\\PortonePhp\\Client\\BulkAccountTransferClient",
             "method": "GET",
             "path": "/platform/bulk-account-transfers",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 57.1
+            "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
+            "statusCode": 403,
+            "errorType": "PLATFORM_NOT_ENABLED",
+            "elapsedMilliseconds": 90.6
         },
         "getPlatformBulkPayouts": {
             "client": "Cable8mm\\PortonePhp\\Client\\BulkPayoutClient",
             "method": "GET",
             "path": "/platform/bulk-payouts",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 61.9
+            "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
+            "statusCode": 403,
+            "errorType": "PLATFORM_NOT_ENABLED",
+            "elapsedMilliseconds": 79.8
         },
         "getPlatformCompanyState": {
             "client": "Cable8mm\\PortonePhp\\Client\\CompanyClient",
@@ -1223,7 +1199,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 10.6
+            "elapsedMilliseconds": 21.4
         },
         "archivePlatformContract": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1233,7 +1209,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 38
+            "elapsedMilliseconds": 48.4
         },
         "recoverPlatformContract": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1243,7 +1219,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 37.7
+            "elapsedMilliseconds": 50.4
         },
         "getPlatformContractSchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1253,7 +1229,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 46.6
+            "elapsedMilliseconds": 59.7
         },
         "rescheduleContract": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1263,7 +1239,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 38.4
+            "elapsedMilliseconds": 40.1
         },
         "scheduleContract": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1273,7 +1249,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 37.5
+            "elapsedMilliseconds": 39.8
         },
         "cancelPlatformContractSchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1283,7 +1259,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 30.2
+            "elapsedMilliseconds": 40.7
         },
         "getPlatformContract": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1293,7 +1269,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 52.7
+            "elapsedMilliseconds": 59.6
         },
         "updatePlatformContract": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1303,17 +1279,17 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 32.9
+            "elapsedMilliseconds": 39.6
         },
         "getPlatformContracts": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
             "method": "GET",
             "path": "/platform/contracts",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 45.1
+            "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
+            "statusCode": 403,
+            "errorType": "PLATFORM_NOT_ENABLED",
+            "elapsedMilliseconds": 60.1
         },
         "createPlatformContract": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1323,7 +1299,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 63.7
+            "elapsedMilliseconds": 41.4
         },
         "archivePlatformDiscountSharePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1333,7 +1309,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 50.8
+            "elapsedMilliseconds": 38.5
         },
         "recoverPlatformDiscountSharePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1343,7 +1319,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 56
+            "elapsedMilliseconds": 40.1
         },
         "getPlatformDiscountSharePolicySchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1353,7 +1329,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 132.4
+            "elapsedMilliseconds": 80.6
         },
         "rescheduleDiscountSharePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1363,7 +1339,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.9
+            "elapsedMilliseconds": 50.5
         },
         "scheduleDiscountSharePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1373,7 +1349,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 31.2
+            "elapsedMilliseconds": 38.7
         },
         "cancelPlatformDiscountSharePolicySchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1383,7 +1359,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 33.2
+            "elapsedMilliseconds": 40.5
         },
         "getPlatformDiscountSharePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1393,7 +1369,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 53.6
+            "elapsedMilliseconds": 59.5
         },
         "updatePlatformDiscountSharePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1403,17 +1379,17 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40.5
+            "elapsedMilliseconds": 50.1
         },
         "getPlatformDiscountSharePolicies": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
             "method": "GET",
             "path": "/platform/discount-share-policies",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 41.5
+            "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
+            "statusCode": 403,
+            "errorType": "PLATFORM_NOT_ENABLED",
+            "elapsedMilliseconds": 60
         },
         "createPlatformDiscountSharePolicy": {
             "client": "Cable8mm\\PortonePhp\\Client\\PolicyClient",
@@ -1423,7 +1399,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 35.6
+            "elapsedMilliseconds": 50.1
         },
         "getPlatformDiscountSharePolicyFilterOptions": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1433,7 +1409,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 69.6
+            "elapsedMilliseconds": 59.9
         },
         "getPlatformPartnerFilterOptions": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1443,7 +1419,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 50.1
+            "elapsedMilliseconds": 50
         },
         "completePlatformPayoutByPartnerSettlementIds": {
             "client": "Cable8mm\\PortonePhp\\Client\\PayoutClient",
@@ -1453,7 +1429,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 63.6
+            "elapsedMilliseconds": 69.9
         },
         "deletePlatformPartnerSettlements": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerSettlementClient",
@@ -1463,7 +1439,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 61.4
+            "elapsedMilliseconds": 80.3
         },
         "getPlatformPartnerSettlements": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerSettlementClient",
@@ -1473,7 +1449,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 39.4
+            "elapsedMilliseconds": 49.5
         },
         "createPlatformPartners": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1483,7 +1459,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 60.5
+            "elapsedMilliseconds": 81.6
         },
         "connectPartnerCounterparty": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1493,7 +1469,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 42.6
+            "elapsedMilliseconds": 48.6
         },
         "connectBulkPartnerCounterparty": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1503,7 +1479,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 32.9
+            "elapsedMilliseconds": 40
         },
         "disconnectPartnerCounterparty": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1513,7 +1489,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 37.6
+            "elapsedMilliseconds": 39.7
         },
         "disconnectBulkPartnerCounterparty": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1523,7 +1499,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 39.8
+            "elapsedMilliseconds": 40.1
         },
         "schedulePlatformPartners": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1533,7 +1509,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 30.2
+            "elapsedMilliseconds": 40
         },
         "archivePlatformPartner": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1543,7 +1519,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 31.4
+            "elapsedMilliseconds": 39.9
         },
         "recoverPlatformPartner": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1553,7 +1529,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 39.6
+            "elapsedMilliseconds": 49.7
         },
         "getPlatformPartnerSchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1563,7 +1539,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 47.2
+            "elapsedMilliseconds": 50.2
         },
         "reschedulePartner": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1573,7 +1549,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 34.3
+            "elapsedMilliseconds": 39.8
         },
         "schedulePartner": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1583,7 +1559,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 30.1
+            "elapsedMilliseconds": 50.1
         },
         "cancelPlatformPartnerSchedule": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1593,7 +1569,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 40.2
+            "elapsedMilliseconds": 39.7
         },
         "getPlatformPartner": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1603,7 +1579,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 46.1
+            "elapsedMilliseconds": 50.3
         },
         "updatePlatformPartner": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1613,17 +1589,17 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 33.3
+            "elapsedMilliseconds": 50
         },
         "getPlatformPartners": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
             "method": "GET",
             "path": "/platform/partners",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 34
+            "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
+            "statusCode": 403,
+            "errorType": "PLATFORM_NOT_ENABLED",
+            "elapsedMilliseconds": 69.9
         },
         "createPlatformPartner": {
             "client": "Cable8mm\\PortonePhp\\Client\\PartnerClient",
@@ -1633,17 +1609,17 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 38.4
+            "elapsedMilliseconds": 40.3
         },
         "getPlatformPayouts": {
             "client": "Cable8mm\\PortonePhp\\Client\\PayoutClient",
             "method": "GET",
             "path": "/platform/payouts",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 34
+            "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
+            "statusCode": 403,
+            "errorType": "PLATFORM_NOT_ENABLED",
+            "elapsedMilliseconds": 59.7
         },
         "getPlatformSetting": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1653,7 +1629,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
             "statusCode": 403,
             "errorType": "PLATFORM_NOT_ENABLED",
-            "elapsedMilliseconds": 51.6
+            "elapsedMilliseconds": 40.1
         },
         "updatePlatformSetting": {
             "client": "Cable8mm\\PortonePhp\\Client\\PlatformClient",
@@ -1663,27 +1639,27 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 30.4
+            "elapsedMilliseconds": 39.9
         },
         "downloadPlatformTransferSheet": {
             "client": "Cable8mm\\PortonePhp\\Client\\TransferClient",
             "method": "GET",
             "path": "/platform/transfer-summaries/sheet-file",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 58.6
+            "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
+            "statusCode": 406,
+            "errorType": null,
+            "elapsedMilliseconds": 79.9
         },
         "getPlatformTransferSummaries": {
             "client": "Cable8mm\\PortonePhp\\Client\\TransferClient",
             "method": "GET",
             "path": "/platform/transfer-summaries",
             "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 36.3
+            "exception": "Cable8mm\\PortonePhp\\Exception\\PlatformNotEnabledException",
+            "statusCode": 403,
+            "errorType": "PLATFORM_NOT_ENABLED",
+            "elapsedMilliseconds": 60
         },
         "createPlatformManualTransfer": {
             "client": "Cable8mm\\PortonePhp\\Client\\TransferClient",
@@ -1693,7 +1669,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 34.2
+            "elapsedMilliseconds": 41.4
         },
         "createPlatformOrderCancelTransfer": {
             "client": "Cable8mm\\PortonePhp\\Client\\TransferClient",
@@ -1703,7 +1679,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 40.4
+            "elapsedMilliseconds": 38.5
         },
         "createPlatformOrderTransfer": {
             "client": "Cable8mm\\PortonePhp\\Client\\TransferClient",
@@ -1713,7 +1689,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 39.8
+            "elapsedMilliseconds": 49.8
         },
         "getPlatformTransfer": {
             "client": "Cable8mm\\PortonePhp\\Client\\TransferClient",
@@ -1723,7 +1699,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 11.5
+            "elapsedMilliseconds": 20.6
         },
         "deletePlatformTransfer": {
             "client": "Cable8mm\\PortonePhp\\Client\\TransferClient",
@@ -1733,17 +1709,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 10.3
+            "elapsedMilliseconds": 19.5
         },
         "getSubscriptionProducts": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionProductClient",
             "method": "GET",
             "path": "/products",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 51.1
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionProductsResponse",
+            "elapsedMilliseconds": 101.5
         },
         "createSubscriptionProduct": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionProductClient",
@@ -1753,7 +1727,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 35.5
+            "elapsedMilliseconds": 38.6
         },
         "getSubscriptionProduct": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionProductClient",
@@ -1763,7 +1737,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnrecognizedResponseException",
             "statusCode": 200,
             "errorType": null,
-            "elapsedMilliseconds": 71.3
+            "elapsedMilliseconds": 80.6
         },
         "updateSubscriptionProduct": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionProductClient",
@@ -1773,7 +1747,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 29.4
+            "elapsedMilliseconds": 49.3
         },
         "archiveSubscriptionProduct": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionProductClient",
@@ -1783,7 +1757,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 35.9
+            "elapsedMilliseconds": 50.7
         },
         "pauseSubscriptionProductBilling": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionProductClient",
@@ -1793,7 +1767,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 31.1
+            "elapsedMilliseconds": 49.1
         },
         "resumeSubscriptionProductBilling": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionProductClient",
@@ -1803,7 +1777,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 30.3
+            "elapsedMilliseconds": 35.7
         },
         "getPromotion": {
             "client": "Cable8mm\\PortonePhp\\Client\\PromotionClient",
@@ -1813,17 +1787,15 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": null,
-            "elapsedMilliseconds": 33.7
+            "elapsedMilliseconds": 35.9
         },
         "getSubscriptions": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
             "method": "GET",
             "path": "/subscriptions",
-            "status": "controlled-failure",
-            "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
-            "statusCode": 400,
-            "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 54.3
+            "status": "success",
+            "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionsResponse",
+            "elapsedMilliseconds": 65.4
         },
         "createSubscription": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1833,7 +1805,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 32.6
+            "elapsedMilliseconds": 36.5
         },
         "preRegisterSubscription": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1843,7 +1815,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 31.5
+            "elapsedMilliseconds": 37
         },
         "getSubscription": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1853,7 +1825,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnrecognizedResponseException",
             "statusCode": 200,
             "errorType": null,
-            "elapsedMilliseconds": 46
+            "elapsedMilliseconds": 52.7
         },
         "updateSubscription": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1863,7 +1835,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 37.6
+            "elapsedMilliseconds": 34
         },
         "cancelSubscription": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1873,7 +1845,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 35.7
+            "elapsedMilliseconds": 34
         },
         "chargeTestSubscription": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1883,7 +1855,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 35.8
+            "elapsedMilliseconds": 36.3
         },
         "getSubscriptionDiscountUsages": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1893,7 +1865,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": "SUBSCRIPTION_NOT_FOUND",
-            "elapsedMilliseconds": 57.2
+            "elapsedMilliseconds": 65.3
         },
         "addSubscriptionDiscount": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1903,7 +1875,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 34
+            "elapsedMilliseconds": 39.3
         },
         "removeSubscriptionDiscount": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1913,7 +1885,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 34.1
+            "elapsedMilliseconds": 37.2
         },
         "previewSubscriptionInvoice": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1923,7 +1895,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": "SUBSCRIPTION_NOT_FOUND",
-            "elapsedMilliseconds": 45.1
+            "elapsedMilliseconds": 59.9
         },
         "getSubscriptionInvoices": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1933,7 +1905,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 404,
             "errorType": "SUBSCRIPTION_NOT_FOUND",
-            "elapsedMilliseconds": 49.9
+            "elapsedMilliseconds": 46.7
         },
         "pauseSubscription": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1943,7 +1915,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 33.1
+            "elapsedMilliseconds": 35.2
         },
         "resumeSubscription": {
             "client": "Cable8mm\\PortonePhp\\Client\\SubscriptionClient",
@@ -1953,7 +1925,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\UnknownException",
             "statusCode": 405,
             "errorType": null,
-            "elapsedMilliseconds": 35.7
+            "elapsedMilliseconds": 32.5
         },
         "refreshToken": {
             "client": "Cable8mm\\PortonePhp\\Client\\AuthClient",
@@ -1963,7 +1935,7 @@
             "exception": "Cable8mm\\PortonePhp\\Exception\\InvalidRequestException",
             "statusCode": 400,
             "errorType": "INVALID_REQUEST",
-            "elapsedMilliseconds": 32.3
+            "elapsedMilliseconds": 32.5
         }
     }
 }

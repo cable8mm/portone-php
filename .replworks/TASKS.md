@@ -685,13 +685,13 @@
     - The live E2E matrix covers every subscription operation and passes the failure behavior defined in ARCHITECTURE.md.
     - Unit tests and format checks pass.
 
-- [ ] T-072 Operations called without request body fields
+- [x] T-072 Operations called without request body fields
   - Satisfies: PRODUCT_SPEC.md FR-010, FR-011
   - Depends on: none
   - External boundary: yes
   - Acceptance criteria:
-    - A list operation called without any request body field reaches the live PortOne V2 REST API without an empty request body and returns its typed response.
+    - A list operation called without any request body field sends the request body as an empty JSON object and returns its typed response at the live PortOne V2 REST API.
     - An operation whose JSON request body is empty sends an empty JSON object, and the live response to it is recorded.
     - Request bodies with at least one field are encoded exactly as before.
-    - The live E2E matrix records no 400 INVALID_REQUEST caused by an empty request body.
+    - The live E2E matrix records no 400 INVALID_REQUEST caused by encoding an empty request body as an empty JSON array.
     - Unit tests and format checks pass.

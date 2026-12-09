@@ -314,12 +314,12 @@ abstract class AbstractClient
 
         if ($requestBody) {
             if ($method !== 'GET') {
-                return ['json' => $parameters];
+                return ['json' => self::requestBodyValue($parameters)];
             }
 
             return [
                 'query' => [
-                    'requestBody' => json_encode($parameters, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES),
+                    'requestBody' => self::encodeRequestBody($parameters),
                 ],
             ];
         }
@@ -360,9 +360,27 @@ abstract class AbstractClient
 
         return [
             'query' => $query + [
-                'requestBody' => json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES),
+                'requestBody' => self::encodeRequestBody($body),
             ],
         ];
+    }
+
+    /**
+     * 빈 요청 본문을 빈 JSON 배열(`[]`)이 아닌 빈 JSON 객체(`{}`)로 바꿉니다.
+     * PortOne은 `[]`를 400 INVALID_REQUEST로 거부합니다.
+     *
+     * @param  array<string,mixed>  $body
+     * @return array<string,mixed>|\stdClass
+     */
+    private static function requestBodyValue(array $body): array|\stdClass
+    {
+        return $body === [] ? new \stdClass : $body;
+    }
+
+    /** @param array<string,mixed> $body */
+    private static function encodeRequestBody(array $body): string
+    {
+        return json_encode(self::requestBodyValue($body), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
     }
 
     /** @param class-string<object> $responseClass */
