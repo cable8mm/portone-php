@@ -662,7 +662,7 @@
     - The README browser payment recipe shows customerName.
     - Unit tests and format checks pass.
 
-- [ ] T-070 Observe the subscription operations at the live boundary
+- [x] T-070 Observe the subscription operations at the live boundary
   - Satisfies: PRODUCT_SPEC.md External Systems (PortOne V2 REST API subscription operations), FR-008, FR-012
   - External boundary: yes
   - Acceptance criteria:
