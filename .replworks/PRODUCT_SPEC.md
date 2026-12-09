@@ -76,12 +76,12 @@
 - PortOne REST API documentation: the reference for operation behavior and rules not expressible in OpenAPI.
 - Sample repository https://github.com/portone-io/portone-sample: the reference for the scenarios covered by the samples in FR-019 to FR-021.
 
-### PortOne V2 REST API subscription operations [UNVERIFIED]
+### PortOne V2 REST API subscription operations
 
 - The official OpenAPI document declares the subscription operations (`x-portone-category` `subscription.subscription`, `subscription.customer`, `subscription.product`, `subscription.discount`, `subscription.invoice`, `subscription.invoiceEmailTemplate`) on the default origin https://api.portone.io.
 - The official OpenAPI document declares no `security` requirement on any subscription operation, while every other authenticated operation declares `bearerJwt` and `portOne`.
-- Not observed: whether the live PortOne V2 REST API requires the authentication of FR-012 on the subscription operations.
-- Not observed: the live responses of the subscription operations at the default origin.
+- Observed live (one read operation per category, 2026-12-09): a request without the authentication of FR-012 is rejected with HTTP 401 and error type `UNAUTHORIZED`.
+- Observed live (one read operation per category, 2026-12-09): a request with the authentication of FR-012 succeeds at the default origin https://api.portone.io.
 
 ### PortOne browser SDK billing-key issuance
 

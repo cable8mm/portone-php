@@ -1,0 +1,114 @@
+{
+    "observedAt": "2026-12-09T18:57:05Z",
+    "origin": "https://api.portone.io",
+    "operations": {
+        "getSubscriptions": {
+            "category": "subscription.subscription",
+            "method": "GET",
+            "path": "/subscriptions",
+            "withAuthentication": {
+                "status": 200,
+                "bodyKeys": [
+                    "items",
+                    "page"
+                ]
+            },
+            "withoutAuthentication": {
+                "status": 401,
+                "errorType": "UNAUTHORIZED",
+                "errorMessage": null
+            },
+            "unauthenticatedRejected": true
+        },
+        "getSubscriptionCustomers": {
+            "category": "subscription.customer",
+            "method": "GET",
+            "path": "/customers",
+            "withAuthentication": {
+                "status": 200,
+                "bodyKeys": [
+                    "items",
+                    "page"
+                ]
+            },
+            "withoutAuthentication": {
+                "status": 401,
+                "errorType": "UNAUTHORIZED",
+                "errorMessage": null
+            },
+            "unauthenticatedRejected": true
+        },
+        "getSubscriptionProducts": {
+            "category": "subscription.product",
+            "method": "GET",
+            "path": "/products",
+            "withAuthentication": {
+                "status": 200,
+                "bodyKeys": [
+                    "items",
+                    "page"
+                ]
+            },
+            "withoutAuthentication": {
+                "status": 401,
+                "errorType": "UNAUTHORIZED",
+                "errorMessage": null
+            },
+            "unauthenticatedRejected": true
+        },
+        "getSubscriptionDiscounts": {
+            "category": "subscription.discount",
+            "method": "GET",
+            "path": "/discounts",
+            "withAuthentication": {
+                "status": 200,
+                "bodyKeys": [
+                    "items",
+                    "page"
+                ]
+            },
+            "withoutAuthentication": {
+                "status": 401,
+                "errorType": "UNAUTHORIZED",
+                "errorMessage": null
+            },
+            "unauthenticatedRejected": true
+        },
+        "getSubscriptionInvoicesAll": {
+            "category": "subscription.invoice",
+            "method": "GET",
+            "path": "/invoices",
+            "withAuthentication": {
+                "status": 200,
+                "bodyKeys": [
+                    "items",
+                    "page"
+                ]
+            },
+            "withoutAuthentication": {
+                "status": 401,
+                "errorType": "UNAUTHORIZED",
+                "errorMessage": null
+            },
+            "unauthenticatedRejected": true
+        },
+        "getSubscriptionInvoiceEmailTemplates": {
+            "category": "subscription.invoiceEmailTemplate",
+            "method": "GET",
+            "path": "/invoice-email-templates",
+            "withAuthentication": {
+                "status": 200,
+                "bodyKeys": [
+                    "items",
+                    "page"
+                ]
+            },
+            "withoutAuthentication": {
+                "status": 401,
+                "errorType": "UNAUTHORIZED",
+                "errorMessage": null
+            },
+            "unauthenticatedRejected": true
+        }
+    }
+}
