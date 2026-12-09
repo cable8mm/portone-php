@@ -661,3 +661,26 @@
     - Unset customerName adds no fullName; documented customer values win over an `extra` customer key.
     - The README browser payment recipe shows customerName.
     - Unit tests and format checks pass.
+
+- [ ] T-070 Observe the subscription operations at the live boundary
+  - Satisfies: PRODUCT_SPEC.md External Systems (PortOne V2 REST API subscription operations), FR-008, FR-012
+  - External boundary: yes
+  - Acceptance criteria:
+    - An executable probe calls at least one read operation of each of the six subscription categories at the live PortOne V2 REST API, with and without the authentication header.
+    - The observation records, per operation, the status, the error type, and whether the request without authentication is rejected.
+    - The observation is recorded and its result decides the authentication requirement of every subscription Operation Definition.
+    - The [UNVERIFIED] mark is cleared only after human confirmation.
+
+- [ ] T-071 Subscription operations and OpenAPI snapshot refresh
+  - Satisfies: PRODUCT_SPEC.md EL-028, EL-029, FR-003, FR-007, FR-008, FR-009, FR-010, FR-011, FR-026, FR-027, FR-040, AC-002, AC-006, AC-007, AC-008, AC-033
+  - Depends on: T-070
+  - External boundary: yes
+  - Acceptance criteria:
+    - The committed OpenAPI snapshot is the official document at the time of the task, with its retrieval date recorded.
+    - PortOneClient exposes subscription, and SubscriptionClient exposes the five accessors of FR-040.
+    - Every subscription operation has a synchronous method and an Async counterpart, named by its operationId, with the OpenAPI parameters and request body fields.
+    - Each subscription Operation Definition carries the authentication requirement observed in T-070.
+    - Request bodies accept the fields added since the previous snapshot, including the cash receipt customer identity number type.
+    - The OpenAPI operation and signature contract checks pass against the refreshed snapshot.
+    - The live E2E matrix covers every subscription operation and passes the failure behavior defined in ARCHITECTURE.md.
+    - Unit tests and format checks pass.
