@@ -1,0 +1,74 @@
+{
+    "observedAt": "2026-12-09T19:43:41Z",
+    "origin": "https://api.portone.io",
+    "cases": {
+        "getSubscriptions query": {
+            "requestBody=[]": {
+                "method": "GET",
+                "path": "/subscriptions",
+                "status": 400,
+                "errorType": "INVALID_REQUEST"
+            },
+            "requestBody={}": {
+                "method": "GET",
+                "path": "/subscriptions",
+                "status": 200,
+                "errorType": null
+            },
+            "no requestBody": {
+                "method": "GET",
+                "path": "/subscriptions",
+                "status": 200,
+                "errorType": null
+            }
+        },
+        "getPayments query": {
+            "requestBody=[]": {
+                "method": "GET",
+                "path": "/payments",
+                "status": 400,
+                "errorType": "INVALID_REQUEST"
+            },
+            "requestBody={}": {
+                "method": "GET",
+                "path": "/payments",
+                "status": 200,
+                "errorType": null
+            },
+            "no requestBody": {
+                "method": "GET",
+                "path": "/payments",
+                "status": 400,
+                "errorType": "INVALID_REQUEST"
+            }
+        },
+        "updateSubscriptionCustomer body": {
+            "body []": {
+                "method": "PATCH",
+                "path": "/customers/probe-nonexistent-customer",
+                "status": 400,
+                "errorType": "INVALID_REQUEST"
+            },
+            "body {}": {
+                "method": "PATCH",
+                "path": "/customers/probe-nonexistent-customer",
+                "status": 404,
+                "errorType": "SUBSCRIPTION_CUSTOMER_NOT_FOUND"
+            }
+        },
+        "chargeTestSubscription body": {
+            "body []": {
+                "method": "POST",
+                "path": "/subscriptions/probe-nonexistent-subscription/charge-test",
+                "status": 400,
+                "errorType": "INVALID_REQUEST"
+            },
+            "body {}": {
+                "method": "POST",
+                "path": "/subscriptions/probe-nonexistent-subscription/charge-test",
+                "status": 404,
+                "errorType": "SUBSCRIPTION_NOT_FOUND"
+            }
+        }
+    }
+}
