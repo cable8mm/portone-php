@@ -40,9 +40,9 @@ foreach ($document['paths'] ?? [] as $path => $pathItem) {
 }
 
 $clients = [];
-foreach (glob($root.'/src/*Client.php') ?: [] as $clientPath) {
-    $class = 'Cable8mm\\PortonePhp\\'.basename($clientPath, '.php');
-    if ($class === 'Cable8mm\\PortonePhp\\AbstractClient' || ! class_exists($class)) {
+foreach (glob($root.'/src/Client/*Client.php') ?: [] as $clientPath) {
+    $class = 'Cable8mm\\PortonePhp\\Client\\'.basename($clientPath, '.php');
+    if ($class === 'Cable8mm\\PortonePhp\\Client\\AbstractClient' || ! class_exists($class)) {
         continue;
     }
 

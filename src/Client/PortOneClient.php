@@ -31,6 +31,8 @@ final class PortOneClient extends AbstractClient
 
     public readonly PaymentSessionClient $paymentSession;
 
+    public readonly SubscriptionClient $subscription;
+
     /**
      * PortOneClient 객체를 초기화합니다.
      *
@@ -50,5 +52,6 @@ final class PortOneClient extends AbstractClient
         $this->common = new CommonClient('', $this->executor);
         $this->checkout = new CheckoutClient('', $this->executor);
         $this->paymentSession = new PaymentSessionClient('', $this->executor);
+        $this->subscription = new SubscriptionClient('', $this->executor);
     }
 }

@@ -1,3 +1,4 @@
 # Observations
 
 - [2026-12-10-subscription-auth](2026-12-10-subscription-auth.md): subscription operations require `PortOne {apiSecret}` authentication (401 `UNAUTHORIZED` without it) and answer at https://api.portone.io. Current. Used by T-071.
+- [2026-12-10-subscription-list-decoding](2026-12-10-subscription-list-decoding.md): subscription list models decode live responses sync and async; the full 196-operation matrix ends in classified failures; a list call with no fields sends `requestBody=[]` and gets 400. Current.

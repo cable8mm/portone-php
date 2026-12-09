@@ -671,7 +671,7 @@
     - The observation is recorded and its result decides the authentication requirement of every subscription Operation Definition.
     - The [UNVERIFIED] mark is cleared only after human confirmation.
 
-- [ ] T-071 Subscription operations and OpenAPI snapshot refresh
+- [x] T-071 Subscription operations and OpenAPI snapshot refresh
   - Satisfies: PRODUCT_SPEC.md EL-028, EL-029, FR-003, FR-007, FR-008, FR-009, FR-010, FR-011, FR-026, FR-027, FR-040, AC-002, AC-006, AC-007, AC-008, AC-033
   - Depends on: T-070
   - External boundary: yes
