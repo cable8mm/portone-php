@@ -1,5 +1,24 @@
 # Release Notes
 
+## v0.9.0 - 2026-12-09
+
+`PortOneClient::$subscription` adds the PortOne subscription API: `SubscriptionClient` with the `customer`, `product`, `discount`, `invoice`, and `invoiceEmailTemplate` sub-clients, 49 operations with sync and Async methods (FR-040). The OpenAPI snapshot is refreshed to 196 operations.
+
+Fixed: an operation called without request body fields sent `[]`, which PortOne rejects with 400 `INVALID_REQUEST`; it now sends `{}`. List operations such as `getPayments()` with no arguments now succeed.
+
+No breaking changes.
+
+### What's Changed
+
+* docs: align the authoritative documents with the repl skills by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/76
+* docs: plan the subscription operations from OpenAPI drift by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/77
+* test: observe the subscription operations at the live boundary and close T-070 by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/78
+* feat: add the subscription operations and refresh the OpenAPI snapshot by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/79
+* docs: add T-072 for operations called without request body fields by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/80
+* fix: send an empty request body as an empty JSON object by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/81
+
+**Full Changelog**: https://github.com/cable8mm/portone-php/compare/v0.8.0...v0.9.0
+
 ## v0.8.0 - 2026-11-17
 
 `BrowserPaymentRequest` accepts an optional `customerName` and sends it as `customer.fullName` (FR-039). KCP's receipt lookup asks for the buyer name, so apps no longer need to pass `customer` through `extra`.
