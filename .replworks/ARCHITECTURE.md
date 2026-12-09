@@ -10,7 +10,7 @@
 
 - Operation: one callable action of the PortOne V2 REST API, exposed as one client method.
 - Operation Definition: the static declaration of one Operation. It holds the operation name, the request method, the request path template, the parameter list, the success result type, the error set, and the authentication requirement.
-- Client: a component that exposes the Operations of one resource group. A resource group is one of the clients named in PRODUCT_SPEC EL-002 to EL-015.
+- Client: a component that exposes the Operations of one resource group. A resource group is one of the clients named in PRODUCT_SPEC EL-002 to EL-015, EL-022, EL-028, and EL-029.
 - Root Client: the component that exposes every top-level Client as an accessor.
 - Credentials: the apiSecret value.
 - Request Description: the complete description of one outgoing request: method, path, parameters, body, and authentication requirement. It carries no transport detail.
@@ -76,7 +76,7 @@
 
 ### COMP-001 Root Client
 
-- Responsibilities: expose the accessors payment, identityVerification, pgSpecific, auth, reconciliation, platform, b2b, common, checkout, paymentSession; create one Request Executor; share it with the Clients it exposes.
+- Responsibilities: expose the accessors payment, identityVerification, pgSpecific, auth, reconciliation, platform, b2b, common, checkout, paymentSession, subscription; create one Request Executor; share it with the Clients it exposes.
 - Inputs: apiSecret.
 - Outputs: Client instances.
 - Ownership: the set of top-level accessors and the lifetime of the shared Request Executor.

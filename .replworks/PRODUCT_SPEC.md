@@ -71,10 +71,17 @@
 
 ## External Systems
 
-- PortOne V2 REST API (default origin https://api.portone.io): relied on for every operation of the clients in FR-002 to FR-006.
+- PortOne V2 REST API (default origin https://api.portone.io): relied on for every operation of the clients in FR-002 to FR-006 and FR-040.
 - Official OpenAPI document (https://developers.portone.io/api/schema/v2/openapi.json): the final reference for the complete set of operations, paths, methods, parameters, request bodies, response schemas, and declared errors.
 - PortOne REST API documentation: the reference for operation behavior and rules not expressible in OpenAPI.
 - Sample repository https://github.com/portone-io/portone-sample: the reference for the scenarios covered by the samples in FR-019 to FR-021.
+
+### PortOne V2 REST API subscription operations [UNVERIFIED]
+
+- The official OpenAPI document declares the subscription operations (`x-portone-category` `subscription.subscription`, `subscription.customer`, `subscription.product`, `subscription.discount`, `subscription.invoice`, `subscription.invoiceEmailTemplate`) on the default origin https://api.portone.io.
+- The official OpenAPI document declares no `security` requirement on any subscription operation, while every other authenticated operation declares `bearerJwt` and `portOne`.
+- Not observed: whether the live PortOne V2 REST API requires the authentication of FR-012 on the subscription operations.
+- Not observed: the live responses of the subscription operations at the default origin.
 
 ### PortOne browser SDK billing-key issuance
 
@@ -95,7 +102,7 @@
 
 ### Public API elements
 
-- EL-001: PortOneClient. Purpose: top-level client. User actions: construct with apiSecret; read the accessors payment, identityVerification, pgSpecific, auth, reconciliation, platform, b2b, common, checkout, paymentSession.
+- EL-001: PortOneClient. Purpose: top-level client. User actions: construct with apiSecret; read the accessors payment, identityVerification, pgSpecific, auth, reconciliation, platform, b2b, common, checkout, paymentSession, subscription.
 - EL-002: PaymentClient. Purpose: payment operations. User actions: construct with apiSecret; call payment operations; read the accessors billingKey, cashReceipt, additionalFeature, paymentSchedule, promotion.
 - EL-003: BillingKeyClient. Purpose: billing key operations. User actions: construct with apiSecret; call its operations.
 - EL-004: CashReceiptClient. Purpose: cash receipt operations. User actions: construct with apiSecret; call its operations.
@@ -111,6 +118,8 @@
 - EL-014: B2bClient. Purpose: B2B operations. User actions: construct with apiSecret; call its operations; read the accessors taxInvoice, counterparty.
 - EL-015: TaxInvoiceClient, CounterpartyClient. Purpose: B2B sub-clients. User actions: construct with apiSecret; call their operations.
 - EL-022: CommonClient, CheckoutClient, PaymentSessionClient. Purpose: common bank, checkout profile, and payment session operations. User actions: construct with apiSecret; call their operations.
+- EL-028: SubscriptionClient. Purpose: subscription operations. User actions: construct with apiSecret; call subscription operations; read the accessors customer, product, discount, invoice, invoiceEmailTemplate.
+- EL-029: SubscriptionCustomerClient, SubscriptionProductClient, SubscriptionDiscountClient, SubscriptionInvoiceClient, SubscriptionInvoiceEmailTemplateClient. Purpose: subscription sub-clients. User actions: construct with apiSecret; call their operations.
 - EL-016: WebhookVerifier. Purpose: webhook verification. User actions: construct with webhookSecret; call verify with body, msgId, msgSignature, msgTimestamp.
 - EL-017: Webhook types. Purpose: typed representation of a verified webhook. User actions: check the type of the returned object; read its fields.
 - EL-023: WebhookSigner. Purpose: webhook signing for testing and local checks. User actions: construct with webhookSecret; call sign with msgId, timestamp, body; call headers with body and optional msgId and timestamp.
@@ -127,11 +136,11 @@
 
 - FR-001: The library MUST be installable with Composer under the package name cable8mm/portone-php.
 - FR-002: PortOneClient MUST be constructible with apiSecret as its only configuration value.
-- FR-003: PortOneClient MUST expose the accessors payment, identityVerification, pgSpecific, auth, reconciliation, platform, b2b, common, checkout, and paymentSession, returning the clients EL-002, EL-008, EL-009, EL-010, EL-011, EL-012, EL-014, and EL-022.
+- FR-003: PortOneClient MUST expose the accessors payment, identityVerification, pgSpecific, auth, reconciliation, platform, b2b, common, checkout, paymentSession, and subscription, returning the clients EL-002, EL-008, EL-009, EL-010, EL-011, EL-012, EL-014, EL-022, and EL-028.
 - FR-004: PaymentClient MUST expose the accessors billingKey, cashReceipt, additionalFeature, paymentSchedule, and promotion, returning the clients EL-003 to EL-007.
 - FR-005: PlatformClient MUST expose the accessors company, accountTransfer, policy, account, bulkAccountTransfer, bulkPayout, payout, partnerSettlement, partner, and transfer, returning the clients in EL-013.
 - FR-006: B2bClient MUST expose the accessors taxInvoice and counterparty, returning the clients in EL-015.
-- FR-007: Every client in EL-002 to EL-015 and EL-022 MUST be constructible on its own with apiSecret as its only configuration value.
+- FR-007: Every client in EL-002 to EL-015, EL-022, EL-028, and EL-029 MUST be constructible on its own with apiSecret as its only configuration value.
 - FR-008: The library MUST expose one method for each OpenAPI operation.
 - FR-009: Every operation method MUST use the OpenAPI `operationId` in camelCase.
 - FR-010: Every operation method MUST accept the named parameters and request body fields defined by the OpenAPI operation.
@@ -192,11 +201,12 @@
 - FR-037: Model\Payment MUST expose receiptUrl, a string or null, read from `receiptUrl` of the lookup response. A null value means the response carries no receipt URL.
 - FR-038: Every response model returned by an operation MUST expose `data`, the decoded response body as a string-keyed array, next to its typed properties. Reading `data` MUST NOT throw.
 - FR-039: BrowserPaymentRequest MUST accept customerName as an optional string, returned by toArray under `customer.fullName` next to `customer.customerId` when both are set, or alone in `customer` when customerId is unset.
+- FR-040: SubscriptionClient MUST expose the accessors customer, product, discount, invoice, and invoiceEmailTemplate, returning the clients in EL-029.
 
 ## User Flows
 
 - Flow 1, call an operation: construct PortOneClient (EL-001) with apiSecret -> read an accessor -> call an operation method with its named parameters -> receive a typed object or catch a PortOneException.
-- Flow 2, use one client only: construct a client from EL-002 to EL-015 or EL-022 with apiSecret -> call an operation method -> receive a typed object or catch a PortOneException.
+- Flow 2, use one client only: construct a client from EL-002 to EL-015, EL-022, EL-028, or EL-029 with apiSecret -> call an operation method -> receive a typed object or catch a PortOneException.
 - Flow 3, verify a webhook: construct WebhookVerifier with webhookSecret -> call verify with the raw body, msgId, msgSignature, and msgTimestamp -> receive a typed webhook object or an UnrecognizedWebhook, or catch a WebhookVerificationException.
 - Flow 6, sign a webhook for testing: construct WebhookSigner with webhookSecret -> call headers with the raw body -> send the body with the returned headers to a receiver that uses WebhookVerifier.
 - Flow 4, install: run Composer to require cable8mm/portone-php -> use the library classes.
@@ -233,11 +243,11 @@
 ## Acceptance Criteria
 
 - AC-001: Running Composer to require cable8mm/portone-php on PHP 8.2 succeeds. Verifies FR-001.
-- AC-002: PortOneClient constructed with apiSecret exposes the ten accessors of FR-003. Verifies FR-002, FR-003.
+- AC-002: PortOneClient constructed with apiSecret exposes the eleven accessors of FR-003. Verifies FR-002, FR-003.
 - AC-003: PaymentClient exposes the five accessors of FR-004. Verifies FR-004.
 - AC-004: PlatformClient exposes the ten accessors of FR-005. Verifies FR-005.
 - AC-005: B2bClient exposes the two accessors of FR-006. Verifies FR-006.
-- AC-006: Each client in EL-002 to EL-015 and EL-022 constructs on its own with apiSecret. Verifies FR-007.
+- AC-006: Each client in EL-002 to EL-015, EL-022, EL-028, and EL-029 constructs on its own with apiSecret. Verifies FR-007.
 - AC-007: The set of public operation method names equals the set of OpenAPI operationIds, in camelCase. Verifies FR-008, FR-009.
 - AC-008: For each operation, the named parameters and request body fields equal the OpenAPI contract. Verifies FR-010.
 - AC-009: An operation call against a mocked PortOne V2 REST API returns a typed object whose fields equal the mocked response. Verifies FR-011, FR-012, FR-013.
@@ -268,3 +278,4 @@
 - AC-030: BrowserPaymentRequest with easyPay returns toArray with the `easyPay` key holding the given array unchanged. Verifies FR-036.
 - AC-031: Model\Payment exposes receiptUrl matching the lookup response, and null when it is absent. Verifies FR-037.
 - AC-032: BrowserPaymentRequest with customerName returns toArray with `customer.fullName` holding the given name, next to `customer.customerId` when customerId is set; without customerName, `customer` carries no fullName. Verifies FR-039.
+- AC-033: SubscriptionClient exposes the five accessors of FR-040. Verifies FR-040.
