@@ -1,0 +1,91 @@
+{
+    "observedAt": "2026-12-09T19:12:35Z",
+    "origin": "https://api.portone.io",
+    "operations": {
+        "getSubscriptions": {
+            "sync": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionsResponse",
+                "itemCount": 0
+            },
+            "async": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionsResponse",
+                "itemCount": 0
+            }
+        },
+        "getSubscriptionCustomers": {
+            "sync": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionCustomersResponse",
+                "itemCount": 0
+            },
+            "async": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionCustomersResponse",
+                "itemCount": 0
+            }
+        },
+        "getSubscriptionProducts": {
+            "sync": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionProductsResponse",
+                "itemCount": 0
+            },
+            "async": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionProductsResponse",
+                "itemCount": 0
+            }
+        },
+        "getSubscriptionDiscounts": {
+            "sync": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionDiscountsResponse",
+                "itemCount": 0
+            },
+            "async": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionDiscountsResponse",
+                "itemCount": 0
+            }
+        },
+        "getSubscriptionInvoicesAll": {
+            "sync": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionInvoicesAllResponse",
+                "itemCount": 0
+            },
+            "async": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionInvoicesAllResponse",
+                "itemCount": 0
+            }
+        },
+        "getSubscriptionInvoiceStats": {
+            "sync": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionInvoiceStatsResponse",
+                "itemCount": null
+            },
+            "async": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionInvoiceStatsResponse",
+                "itemCount": null
+            }
+        },
+        "getSubscriptionInvoiceEmailTemplates": {
+            "sync": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionInvoiceEmailTemplatesResponse",
+                "itemCount": 0
+            },
+            "async": {
+                "status": "success",
+                "resultType": "Cable8mm\\PortonePhp\\Model\\GetSubscriptionInvoiceEmailTemplatesResponse",
+                "itemCount": 0
+            }
+        }
+    },
+    "status": "observed"
+}

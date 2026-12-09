@@ -30,6 +30,12 @@ use Cable8mm\PortonePhp\Client\PolicyClient;
 use Cable8mm\PortonePhp\Client\PortOneClient;
 use Cable8mm\PortonePhp\Client\PromotionClient;
 use Cable8mm\PortonePhp\Client\ReconciliationClient;
+use Cable8mm\PortonePhp\Client\SubscriptionClient;
+use Cable8mm\PortonePhp\Client\SubscriptionCustomerClient;
+use Cable8mm\PortonePhp\Client\SubscriptionDiscountClient;
+use Cable8mm\PortonePhp\Client\SubscriptionInvoiceClient;
+use Cable8mm\PortonePhp\Client\SubscriptionInvoiceEmailTemplateClient;
+use Cable8mm\PortonePhp\Client\SubscriptionProductClient;
 use Cable8mm\PortonePhp\Client\TaxInvoiceClient;
 use Cable8mm\PortonePhp\Client\TransferClient;
 use PHPUnit\Framework\TestCase;
@@ -50,9 +56,10 @@ final class ClientHierarchyTest extends TestCase
         self::assertInstanceOf(CommonClient::class, $client->common);
         self::assertInstanceOf(CheckoutClient::class, $client->checkout);
         self::assertInstanceOf(PaymentSessionClient::class, $client->paymentSession);
+        self::assertInstanceOf(SubscriptionClient::class, $client->subscription);
         $names = array_keys(get_object_vars($client));
         sort($names);
-        self::assertSame(['auth', 'b2b', 'checkout', 'common', 'identityVerification', 'payment', 'paymentSession', 'pgSpecific', 'platform', 'reconciliation'], $names);
+        self::assertSame(['auth', 'b2b', 'checkout', 'common', 'identityVerification', 'payment', 'paymentSession', 'pgSpecific', 'platform', 'reconciliation', 'subscription'], $names);
     }
 
     public function test_payment_platform_and_b2b_expose_exactly_the_required_children(): void
@@ -73,6 +80,20 @@ final class ClientHierarchyTest extends TestCase
         self::assertSame(['counterparty', 'taxInvoice'], $b2bNames);
     }
 
+    public function test_subscription_exposes_exactly_the_required_children(): void
+    {
+        $subscription = new SubscriptionClient('test-secret');
+
+        self::assertInstanceOf(SubscriptionCustomerClient::class, $subscription->customer);
+        self::assertInstanceOf(SubscriptionProductClient::class, $subscription->product);
+        self::assertInstanceOf(SubscriptionDiscountClient::class, $subscription->discount);
+        self::assertInstanceOf(SubscriptionInvoiceClient::class, $subscription->invoice);
+        self::assertInstanceOf(SubscriptionInvoiceEmailTemplateClient::class, $subscription->invoiceEmailTemplate);
+        $names = array_keys(get_object_vars($subscription));
+        sort($names);
+        self::assertSame(['customer', 'discount', 'invoice', 'invoiceEmailTemplate', 'product'], $names);
+    }
+
     public function test_parent_and_all_children_share_one_request_executor(): void
     {
         $root = new PortOneClient('test-secret');
@@ -87,6 +108,8 @@ final class ClientHierarchyTest extends TestCase
         self::assertSame($executor, $this->executor($root->checkout));
         self::assertSame($executor, $this->executor($root->paymentSession));
         self::assertSame($executor, $this->executor($root->b2b->counterparty));
+        self::assertSame($executor, $this->executor($root->subscription));
+        self::assertSame($executor, $this->executor($root->subscription->invoiceEmailTemplate));
     }
 
     public function test_every_client_can_be_constructed_independently(): void
@@ -136,6 +159,12 @@ final class ClientHierarchyTest extends TestCase
             B2bClient::class,
             TaxInvoiceClient::class,
             CounterpartyClient::class,
+            SubscriptionClient::class,
+            SubscriptionCustomerClient::class,
+            SubscriptionProductClient::class,
+            SubscriptionDiscountClient::class,
+            SubscriptionInvoiceClient::class,
+            SubscriptionInvoiceEmailTemplateClient::class,
         ];
     }
 

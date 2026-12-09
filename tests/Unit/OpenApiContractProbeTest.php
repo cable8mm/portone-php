@@ -28,8 +28,8 @@ final class OpenApiContractProbeTest extends TestCase
         self::assertSame(0, $exitCode);
 
         $report = json_decode($output, true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame(147, $report['operations']);
-        self::assertCount(294, $report['methods']);
+        self::assertSame(196, $report['operations']);
+        self::assertCount(392, $report['methods']);
         self::assertArrayHasKey('getPayments', $report['signatures']);
         self::assertArrayHasKey('expected', $report['signatures']['getPayments']);
         self::assertArrayHasKey('requiredness', $report['signatures']['getPayments']['mismatches']);

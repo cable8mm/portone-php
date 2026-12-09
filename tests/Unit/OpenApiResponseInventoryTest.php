@@ -28,7 +28,7 @@ final class OpenApiResponseInventoryTest extends TestCase
         self::assertSame(0, $exitCode);
 
         $report = json_decode($output, true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame(147, $report['summary']['operations']);
+        self::assertSame(196, $report['summary']['operations']);
         self::assertArrayHasKey('getPayment', $report['operations']);
         self::assertArrayHasKey('missingFields', $report['operations']['getPayment']);
         self::assertArrayHasKey('unions', $report['operations']['getBillingKeyInfo']);
