@@ -602,7 +602,7 @@
     - A redirect query captured from a live PortOne redirect flow is replayed into `fromQuery` and matches (re-verification at integration; recorded with its source).
     - Unit tests and format checks pass.
 
-- [X] T-064 Escape hatch for browser payment-request values
+- [x] T-064 Escape hatch for browser payment-request values
   - Satisfies: PRODUCT_SPEC.md EL-025, FR-032, AC-027; ARCHITECTURE.md RD-14
   - External boundary: no (pure value construction; extra keys are caller-owned)
   - Acceptance criteria:
@@ -610,7 +610,7 @@
     - Extra values are passed through without validation.
     - Unit tests and format checks pass.
 
-- [X] T-065 Browser round-trip sample and plain-PHP web flow recipe
+- [x] T-065 Browser round-trip sample and plain-PHP web flow recipe
   - Satisfies: PRODUCT_SPEC.md EL-020, EL-024, EL-025; ARCHITECTURE.md COMP-008
   - External boundary: yes (browser redirect return; live lookup on the success path)
   - Acceptance criteria:
