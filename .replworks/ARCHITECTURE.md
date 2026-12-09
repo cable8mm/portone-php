@@ -109,10 +109,10 @@
 
 ### COMP-005 Model Catalog
 
-- Responsibilities: define the typed request, response, webhook, browser redirect, browser payment-request, browser billing-key-issue, and billing-key redirect values; decode a body into a named type; report decode failure to the caller; provide the webhook type set and the UnrecognizedWebhook type.
-- Inputs: a body and a target type name.
+- Responsibilities: define the typed request, response, webhook, browser redirect, browser payment-request, browser billing-key-issue, and billing-key redirect values; decode a body into a named type; keep the decoded response body as `data` on every response Model; report decode failure to the caller; provide the webhook type set and the UnrecognizedWebhook type.
+- Inputs: a body and a target type name; caller-given browser values.
 - Outputs: a typed value, or a decode failure.
-- Ownership: the field definitions of every Model.
+- Ownership: the field definitions of every Model, including `data` on every response Model.
 - Does not own: when decoding is requested, which error to raise on decode failure.
 
 ### COMP-006 Error Catalog
@@ -173,9 +173,9 @@
 - COMP-006 MUST NOT contain logic.
 - COMP-007 MUST NOT call COMP-003.
 - COMP-009 MUST NOT call COMP-003, COMP-005, or COMP-007.
-- COMP-008 MUST use only the public interface of COMP-001, COMP-002, and COMP-007.
-- No component other than COMP-003 MUST hold or read the apiSecret after construction.
-- No component other than COMP-007 and COMP-009 MUST hold or read the webhookSecret.
+- COMP-008 MUST use only the public interface of the library components.
+- Components other than COMP-003 MUST NOT hold or read the apiSecret after construction.
+- Components other than COMP-007 and COMP-009 MUST NOT hold or read the webhookSecret.
 
 ## Data Flow
 
@@ -188,13 +188,14 @@
 - Failure: COMP-003, COMP-004, or COMP-007 -> Caller, using COMP-006 types.
 - Webhook inputs: Caller -> COMP-007 -> COMP-005 -> COMP-007 -> Caller.
 - Webhook signing inputs: Caller -> COMP-009 -> Caller.
+- Browser values and redirect queries: Caller -> COMP-005 -> Caller.
 
 ## Architectural Rules
 
 - Each Operation MUST have exactly one Operation Definition, owned by exactly one Client.
-- Operation Definitions MUST be static declarations. No component MUST discover Operations at runtime.
-- The Operation set, operationIds, paths, methods, and parameter names MUST equal those of the OpenAPI Reference Set.
-- Request paths, request bodies, response schemas, and error semantics MUST follow the PortOne API documentation.
+- Operation Definitions MUST be static declarations. Components MUST NOT discover Operations at runtime.
+- The Operation set, operationIds, paths, methods, parameter names, request bodies, and response schemas MUST equal those of the OpenAPI document.
+- Behavior the OpenAPI document does not express, including error semantics, MUST follow the PortOne API documentation.
 - Where the OpenAPI document and the PortOne API documentation differ, the documentation MUST win for behavior and the conflict MUST be recorded for resolution.
 - Authentication MUST be attached by COMP-003 on every request whose Operation Definition requires it, using the scheme "Authorization: PortOne {apiSecret}".
 - Every Operation Definition MUST declare an authentication requirement. The default MUST be required.
@@ -276,8 +277,8 @@
   - Why: PRODUCT_SPEC defines no client-side parameter error; ERR-003 covers API-reported invalid requests.
 - RD-07
   - Ambiguous: how Operation Definitions are produced and held.
-  - Decided: static declarations owned by the Client of each resource group, authored from the PortOne API documentation, with no runtime discovery.
-  - Why: stated data source is the PortOne API documentation; static ownership gives one definition per Operation.
+  - Decided: static declarations owned by the Client of each resource group, authored from the OpenAPI document (RD-01), with no runtime discovery.
+  - Why: RD-01 makes the OpenAPI document the source of the Operation catalog; static ownership gives one definition per Operation.
 - RD-08
   - Ambiguous: which component owns the choice between the per-operation error type and UnknownException.
   - Decided: COMP-004 chooses; COMP-002 declares the error set in the Operation Definition; COMP-006 defines the types.

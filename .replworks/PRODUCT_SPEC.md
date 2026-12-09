@@ -17,10 +17,10 @@
 
 ## Product Goals
 
-- The user can call every operation of the PortOne V2 REST API described by the OpenAPI document, from PHP.
-- The user can verify a PortOne V2 webhook and receive it as a typed object.
-- The user can install the library with Composer.
-- The user can build a separate package (for example, a Laravel integration package) on top of this library.
+- The product enables the user to call every operation of the PortOne V2 REST API described by the OpenAPI document, from PHP.
+- The product enables the user to verify a PortOne V2 webhook and receive it as a typed object.
+- The product enables the user to install the library with Composer.
+- The product enables the user to build a separate package on top of this library.
 
 ## Users
 
@@ -41,7 +41,7 @@
 ## Outputs
 
 - Operation result: a typed PHP object representing the PortOne V2 REST API response.
-- Async operation result: a typed Future object that can be waited on for the operation result.
+- Async operation result: a typed Future object. Waiting on it returns the operation result.
 - Webhook result: a typed PHP object representing the verified webhook, or an UnrecognizedWebhook object.
 - Webhook signature: the webhook-signature header value, or the webhook-id, webhook-signature, and webhook-timestamp header values, produced by WebhookSigner.
 - Redirect result: a typed RedirectResult parsed from a redirect query.
@@ -82,7 +82,7 @@
   - `requestIssueBillingKey` takes storeId, channelKey, billingKeyMethod (`CARD`, `MOBILE`, `EASY_PAY`, `PAYPAL`), issueId, issueName, customer, displayAmount, currency, windowType, redirectUrl, forceRedirect, and a method-specific object (`card`, `easyPay`, `mobile`, `paypal`).
   - The issuance result carries transactionType `ISSUE_BILLING_KEY`, billingKey, and, on failure, code, message, pgCode, pgMessage.
   - `easyPay` takes easyPayProvider and availablePayMethods (`CARD`, `CHARGE`, `TRANSFER`, `MONEY`), for both `requestPayment` and `requestIssueBillingKey`.
-- Observed (T-066, NHN KCP test channel, `tests/fixtures/billing-key-redirect-boundary-observations.json`): the query PortOne appends to redirectUrl after a billing-key issuance
+- Observed live (NHN KCP test channel): the query PortOne appends to redirectUrl after a billing-key issuance
   - on success carries only billingKey;
   - on failure carries billingKey, code, message, pgCode, and pgMessage, and that billingKey was never issued (a lookup returns BILLING_KEY_NOT_FOUND, a deletion BILLING_KEY_NOT_ISSUED);
   - never carries transactionType.
@@ -154,12 +154,40 @@
 - FR-027: Future waiting MUST return the same typed result or raise the same PortOneException as the corresponding synchronous operation.
 - FR-028: WebhookSigner MUST be constructible with webhookSecret and MUST interpret it by the same rule as WebhookVerifier: an optional `whsec_` prefix is removed and the rest is Base64-decoded.
 - FR-029: WebhookSigner.sign MUST accept msgId, timestamp (integer), and body (raw string) and MUST return the webhook-signature value `v1,<Base64 HMAC-SHA256 of {msgId}.{timestamp}.{body}>` (Standard Webhooks).
-- FR-030: WebhookSigner.headers MUST accept body, optional msgId, and optional timestamp and MUST return the webhook-id, webhook-signature, and webhook-timestamp headers. A missing msgId MUST be generated as `msg-` followed by a random UUID. A missing timestamp MUST be the current time.
-- FR-031: RedirectResult.fromQuery MUST accept the redirect query as an array and MUST return a RedirectResult with paymentId (required non-empty string) and code, message, pgCode, pgMessage (each a string or null when absent). Extra query keys MUST be ignored. RedirectResult.isFailure MUST return true if and only if code is not null.
-- FR-032: BrowserPaymentRequest MUST require storeId, channelKey, paymentId, orderName, totalAmount (integer in minor units), and redirectUrl, and MUST accept customerId, payMethod, currency, forceRedirect, windowType (`pc`/`mobile` string map), and extra (a string-keyed array) as optional values. redirectUrl MUST be an absolute `http://` or `https://` URL. toArray MUST return the browser SDK `requestPayment` parameters with the documented key names, omitting unset optional values and merging extra first so documented values win on key conflicts. windowType and extra values MUST be passed through without validation.
+- FR-030: WebhookSigner.headers:
+  - MUST accept body, optional msgId, and optional timestamp.
+  - MUST return the webhook-id, webhook-signature, and webhook-timestamp headers.
+  - MUST generate a missing msgId as `msg-` followed by a random UUID.
+  - MUST use the current time for a missing timestamp.
+- FR-031: RedirectResult:
+  - fromQuery MUST accept the redirect query as an array.
+  - fromQuery MUST return a RedirectResult with paymentId (required non-empty string) and code, message, pgCode, pgMessage (each a string or null when absent).
+  - fromQuery MUST ignore extra query keys.
+  - isFailure MUST return true if and only if code is not null.
+- FR-032: BrowserPaymentRequest:
+  - MUST require storeId, channelKey, paymentId, orderName, totalAmount (integer in minor units), and redirectUrl.
+  - MUST accept customerId, payMethod, currency, forceRedirect, windowType (`pc`/`mobile` string map), and extra (a string-keyed array) as optional values.
+  - redirectUrl MUST be an absolute `http://` or `https://` URL.
+  - toArray MUST return the browser SDK `requestPayment` parameters with the documented key names.
+  - toArray MUST omit unset optional values.
+  - toArray MUST merge extra first so documented values win on key conflicts.
+  - windowType and extra values MUST be passed through without validation.
 - FR-033: Model\Payment MUST expose totalAmount, paidAmount, and cancelledAmount, each an integer or null, read from `amount.total`, `amount.paid`, and `amount.cancelled` of the lookup response. A null value means "no such information" (absent field or non-integer value); it MUST NOT be read as zero.
-- FR-034: BrowserBillingKeyRequest MUST require storeId, channelKey, billingKeyMethod, issueId, issueName, and redirectUrl, and MUST accept customerId, displayAmount (integer in minor units), currency, forceRedirect, windowType, card, easyPay, and extra as optional values. redirectUrl MUST follow the rule of FR-032. toArray MUST return the browser SDK `requestIssueBillingKey` parameters with the documented key names, place customerId under `customer.customerId`, omit unset optional values, and merge extra first so documented values win on key conflicts. billingKeyMethod, windowType, card, easyPay, and extra values MUST be passed through without validation.
-- FR-035: BillingKeyRedirectResult.fromQuery MUST accept the billing-key redirect query as an array and MUST return a BillingKeyRedirectResult with billingKey, code, message, pgCode, pgMessage (each a string or null when absent). When code is present, billingKey MUST be null, because a failure query carries a billingKey that was never issued. Extra query keys MUST be ignored. BillingKeyRedirectResult.isFailure MUST return true if and only if code is not null.
+- FR-034: BrowserBillingKeyRequest:
+  - MUST require storeId, channelKey, billingKeyMethod, issueId, issueName, and redirectUrl.
+  - MUST accept customerId, displayAmount (integer in minor units), currency, forceRedirect, windowType, card, easyPay, and extra as optional values.
+  - redirectUrl MUST follow the rule of FR-032.
+  - toArray MUST return the browser SDK `requestIssueBillingKey` parameters with the documented key names.
+  - toArray MUST place customerId under `customer.customerId`.
+  - toArray MUST omit unset optional values.
+  - toArray MUST merge extra first so documented values win on key conflicts.
+  - billingKeyMethod, windowType, card, easyPay, and extra values MUST be passed through without validation.
+- FR-035: BillingKeyRedirectResult:
+  - fromQuery MUST accept the billing-key redirect query as an array.
+  - fromQuery MUST return a BillingKeyRedirectResult with billingKey, code, message, pgCode, pgMessage (each a string or null when absent).
+  - fromQuery MUST return billingKey as null when code is present. A failure query carries a billingKey that was never issued.
+  - fromQuery MUST ignore extra query keys.
+  - isFailure MUST return true if and only if code is not null.
 - FR-036: BrowserPaymentRequest MUST accept easyPay as an optional string-keyed array, returned by toArray under the key `easyPay` and passed through without validation.
 - FR-037: Model\Payment MUST expose receiptUrl, a string or null, read from `receiptUrl` of the lookup response. A null value means the response carries no receipt URL.
 - FR-038: Every response model returned by an operation MUST expose `data`, the decoded response body as a string-keyed array, next to its typed properties. Reading `data` MUST NOT throw.
@@ -186,8 +214,15 @@
 - ERR-008: PortOneException MUST extend RuntimeException.
 - ERR-009: Waiting on a Future after a transport, API, decode, or operation failure -> the Future MUST raise the corresponding PortOneException.
 - ERR-010: webhookSecret is an empty string or not valid Base64 at WebhookSigner construction -> the constructor MUST throw InvalidArgumentException.
-- ERR-011: RedirectResult.fromQuery receives a missing, empty, or non-string paymentId, or BrowserPaymentRequest receives an empty or non-absolute-http(s) redirectUrl -> construction MUST throw InvalidArgumentException. totalAmount is a native int and is enforced by the engine. No request is made.
-- ERR-012: BillingKeyRedirectResult.fromQuery receives a query without code and without a non-empty string billingKey, or BrowserBillingKeyRequest receives an empty issueId or an empty or non-absolute-http(s) redirectUrl -> construction MUST throw InvalidArgumentException. No request is made.
+- ERR-011: Invalid browser payment value -> construction MUST throw InvalidArgumentException and no request is made, for each condition:
+  - RedirectResult.fromQuery receives a missing, empty, or non-string paymentId.
+  - BrowserPaymentRequest receives an empty redirectUrl.
+  - BrowserPaymentRequest receives a redirectUrl that is not an absolute `http://` or `https://` URL.
+- ERR-012: Invalid browser billing-key value -> construction MUST throw InvalidArgumentException and no request is made, for each condition:
+  - BillingKeyRedirectResult.fromQuery receives a query without code and without a non-empty string billingKey.
+  - BrowserBillingKeyRequest receives an empty issueId.
+  - BrowserBillingKeyRequest receives an empty redirectUrl.
+  - BrowserBillingKeyRequest receives a redirectUrl that is not an absolute `http://` or `https://` URL.
 
 ## Non-Goals
 
@@ -219,7 +254,11 @@
 - AC-020: A mocked success response that cannot be decoded throws UnrecognizedResponseException with the HTTP status and raw body. Verifies ERR-005.
 - AC-021: WebhookVerifier.verify with an invalid signature throws WebhookVerificationException. Verifies ERR-007.
 - AC-022: Waiting on every representative asynchronous operation returns the same typed result or raises the same exception as its synchronous counterpart. Verifies FR-027, ERR-009.
-- AC-023: Headers and body produced by WebhookSigner pass WebhookVerifier.verify for secrets with and without `whsec_`; changing the body, msgId, timestamp, or secret makes verification fail; sign returns `v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE=` for the Standard Webhooks official test vector; an empty or invalid secret throws InvalidArgumentException. Verifies FR-028, FR-029, FR-030, ERR-010.
+- AC-023: WebhookSigner checks. Verifies FR-028, FR-029, FR-030, ERR-010.
+  - Headers and body produced by WebhookSigner pass WebhookVerifier.verify for secrets with and without `whsec_`.
+  - Changing the body, msgId, timestamp, or secret makes verification fail.
+  - sign returns `v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE=` for the Standard Webhooks official test vector.
+  - An empty or invalid secret throws InvalidArgumentException.
 - AC-024: RedirectResult.fromQuery with the documented redirect query shapes returns the matching typed values; a missing, empty, or non-string paymentId throws InvalidArgumentException; isFailure is true exactly when code is present. Verifies FR-031, ERR-011.
 - AC-025: BrowserPaymentRequest with all required values returns toArray with the documented browser SDK key names; unset optional values are omitted; windowType is passed through; an empty or non-absolute-http(s) redirectUrl throws InvalidArgumentException. Verifies FR-032, ERR-011.
 - AC-027: BrowserPaymentRequest with extra returns toArray with the extra keys added; documented values win on key conflicts; extra values are passed through without validation. Verifies FR-032.
