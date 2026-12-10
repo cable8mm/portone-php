@@ -696,7 +696,7 @@
     - The live E2E matrix records no 400 INVALID_REQUEST caused by encoding an empty request body as an empty JSON array.
     - Unit tests and format checks pass.
 
-- [ ] T-073 Observe the subscription webhooks at the live boundary
+- [x] T-073 Observe the subscription webhooks at the live boundary
   - Satisfies: PRODUCT_SPEC.md External Systems (PortOne V2 subscription webhooks), FR-041
   - Depends on: none
   - External boundary: yes

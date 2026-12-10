@@ -1,0 +1,143 @@
+{
+    "source": "probes/2026-12-10-subscription-webhooks/observation.json",
+    "observedAt": "2026-12-10T05:23:34+00:00",
+    "note": "Bodies of subscription webhooks delivered by PortOne to the V2 test webhook URL (version 2024-04-25), verified with the real webhook secret. storeId is replaced with a placeholder.",
+    "bodies": [
+        {
+            "type": "Customer.Created",
+            "timestamp": "2026-12-10T05:21:06.514328Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3"
+            }
+        },
+        {
+            "type": "Customer.PaymentMethodRegistered",
+            "timestamp": "2026-12-10T05:21:06.518846Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3"
+            }
+        },
+        {
+            "type": "Customer.Updated",
+            "timestamp": "2026-12-10T05:21:11.778447Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3"
+            }
+        },
+        {
+            "type": "Subscription.Created",
+            "timestamp": "2026-12-10T05:21:12.177602Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Subscription.Activated",
+            "timestamp": "2026-12-10T05:21:12.633195Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Invoice.Paid",
+            "timestamp": "2026-12-10T05:21:12.601964Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "invoiceId": "inv-01a25e65-fe0b-74cf-b2f2-defd3b250c46",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Subscription.Updated",
+            "timestamp": "2026-12-10T05:21:32.751551Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Subscription.DiscountAdded",
+            "timestamp": "2026-12-10T05:21:32.861744Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "discountId": "portone-php-subwh-discount-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Subscription.DiscountRemoved",
+            "timestamp": "2026-12-10T05:21:38.044695Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "discountId": "portone-php-subwh-discount-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Invoice.Paid",
+            "timestamp": "2026-12-10T05:21:38.509305Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "invoiceId": "inv-01a25e66-6359-773f-bb37-0dea2559b4cb",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Invoice.PaymentFailed",
+            "timestamp": "2026-12-10T05:21:58.647985Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "invoiceId": "inv-01a25e66-b363-702a-b49b-ba2ef226c0c5",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Subscription.Paused",
+            "timestamp": "2026-12-10T05:22:18.809081Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Subscription.Resumed",
+            "timestamp": "2026-12-10T05:22:23.910016Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Subscription.Ended",
+            "timestamp": "2026-12-10T05:22:29.019514Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3",
+                "subscriptionId": "portone-php-subwh-subscription-715dbbd3"
+            }
+        },
+        {
+            "type": "Customer.PaymentMethodRevoked",
+            "timestamp": "2026-12-10T05:22:34.321167Z",
+            "data": {
+                "storeId": "store-00000000-0000-0000-0000-000000000000",
+                "customerId": "portone-php-subwh-customer-715dbbd3"
+            }
+        }
+    ]
+}
