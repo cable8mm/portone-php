@@ -1,0 +1,53 @@
+{
+    "observedAt": "2026-12-10T05:30:53+00:00",
+    "origin": "https://api.portone.io",
+    "checks": {
+        "Customer.Created": "pass",
+        "Subscription.Activated": "pass",
+        "Invoice.Paid": "pass",
+        "Invoice.PaymentFailed": "pass",
+        "Subscription.Ended": "pass"
+    },
+    "received": {
+        "Customer.Created": {
+            "verified": true,
+            "resultClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookCustomer",
+            "dataClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookCustomerData"
+        },
+        "Customer.PaymentMethodRegistered": {
+            "verified": true,
+            "resultClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookCustomer",
+            "dataClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookCustomerData"
+        },
+        "Customer.PaymentMethodRevoked": {
+            "verified": true,
+            "resultClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookCustomer",
+            "dataClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookCustomerData"
+        },
+        "Invoice.Paid": {
+            "verified": true,
+            "resultClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookInvoice",
+            "dataClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookInvoiceData"
+        },
+        "Invoice.PaymentFailed": {
+            "verified": true,
+            "resultClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookInvoice",
+            "dataClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookInvoiceData"
+        },
+        "Subscription.Activated": {
+            "verified": true,
+            "resultClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookSubscription",
+            "dataClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookSubscriptionData"
+        },
+        "Subscription.Created": {
+            "verified": true,
+            "resultClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookSubscription",
+            "dataClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookSubscriptionData"
+        },
+        "Subscription.Ended": {
+            "verified": true,
+            "resultClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookSubscription",
+            "dataClass": "Cable8mm\\PortonePhp\\Webhook\\WebhookSubscriptionData"
+        }
+    }
+}

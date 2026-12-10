@@ -130,6 +130,15 @@ if ($webhook instanceof \Cable8mm\PortonePhp\Webhook\WebhookTransaction) {
 }
 ```
 
+구독 webhook(웹훅 버전 `2024-04-25`)은 type 접두사에 따라 `WebhookCustomer`(`Customer.*`), `WebhookSubscription`(`Subscription.*`), `WebhookInvoice`(`Invoice.*`)로 반환됩니다. 본문에는 `customerId`, `subscriptionId`, `invoiceId`, `storeId` 같은 아이디만 있고, 할인 이벤트에는 `discountId`도 있습니다. 상세 정보는 조회 API로 가져오세요. 같은 webhook이 두 번 이상 올 수 있으니 중복 처리를 막아야 합니다.
+
+```php
+if ($webhook instanceof \Cable8mm\PortonePhp\Webhook\WebhookInvoice && $webhook->type === 'Invoice.PaymentFailed') {
+    // 실패한 인보이스는 자동으로 재시도되지 않습니다. 필요하면 retrySubscriptionInvoice를 호출하세요.
+    $invoiceId = $webhook->data->invoiceId;
+}
+```
+
 지원하지 않는 webhook type은 실패하지 않고 `UnrecognizedWebhook`으로 반환됩니다. 서명이 올바르지 않거나 timestamp가 허용 범위를 벗어나면 `WebhookVerificationException`이 발생합니다.
 
 ### Webhook 서명 (테스트·로컬 확인용)

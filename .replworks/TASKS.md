@@ -706,7 +706,7 @@
     - Sanitized bodies of the received types are stored for regression tests.
     - The [UNVERIFIED] mark is cleared only after human confirmation.
 
-- [ ] T-074 Typed subscription webhooks
+- [x] T-074 Typed subscription webhooks
   - Satisfies: PRODUCT_SPEC.md EL-017, FR-016, FR-017, FR-041, AC-010, AC-011, AC-034
   - Depends on: T-073
   - External boundary: yes

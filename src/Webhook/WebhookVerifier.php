@@ -19,6 +19,19 @@ final class WebhookVerifier
 
     private const TOLERANCE_IN_SECONDS = 300;
 
+    /**
+     * 웹훅 type 접두사별로 변환할 타입 클래스입니다.
+     *
+     * @var array<string, class-string<WebhookTransaction|WebhookBillingKey|WebhookCustomer|WebhookSubscription|WebhookInvoice>>
+     */
+    private const TYPED_WEBHOOKS = [
+        'Transaction.' => WebhookTransaction::class,
+        'BillingKey.' => WebhookBillingKey::class,
+        'Customer.' => WebhookCustomer::class,
+        'Subscription.' => WebhookSubscription::class,
+        'Invoice.' => WebhookInvoice::class,
+    ];
+
     private readonly \Closure $secretProvider;
 
     /**
@@ -110,20 +123,17 @@ final class WebhookVerifier
         }
 
         $type = $decoded['type'] ?? null;
+        if (is_string($type)) {
+            foreach (self::TYPED_WEBHOOKS as $prefix => $webhookClass) {
+                if (! str_starts_with($type, $prefix)) {
+                    continue;
+                }
 
-        if (is_string($type) && str_starts_with($type, 'Transaction.')) {
-            try {
-                return WebhookTransaction::fromArray($decoded);
-            } catch (\Throwable $exception) {
-                throw new WebhookVerificationException('Known webhook body is invalid.', previous: $exception);
-            }
-        }
-
-        if (is_string($type) && str_starts_with($type, 'BillingKey.')) {
-            try {
-                return WebhookBillingKey::fromArray($decoded);
-            } catch (\Throwable $exception) {
-                throw new WebhookVerificationException('Known webhook body is invalid.', previous: $exception);
+                try {
+                    return $webhookClass::fromArray($decoded);
+                } catch (\Throwable $exception) {
+                    throw new WebhookVerificationException('Known webhook body is invalid.', previous: $exception);
+                }
             }
         }
 
