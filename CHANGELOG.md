@@ -1,5 +1,25 @@
 # Release Notes
 
+## v0.10.0 - 2026-12-10
+
+`WebhookVerifier::verify()` now returns typed PortOne subscription webhooks (webhook version `2024-04-25`), chosen by type prefix (FR-041):
+
+- `WebhookCustomer` for `Customer.*`: `customerId`, `storeId`.
+- `WebhookSubscription` for `Subscription.*`: `subscriptionId`, `customerId`, `storeId`, and `discountId` (only on discount events, otherwise null).
+- `WebhookInvoice` for `Invoice.*`: `invoiceId`, `subscriptionId`, `customerId`, `storeId`.
+
+The fields come from webhooks PortOne delivered to a test store, and a live E2E check verified each family. `Transaction.*` and `BillingKey.*` results are unchanged, and other types still return `UnrecognizedWebhook`.
+
+No breaking changes.
+
+### What's Changed
+
+* docs: add subscription webhook spec and tasks T-073, T-074 by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/82
+* test: observe the subscription webhooks at the live boundary and close T-073 by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/83
+* feat: return typed subscription webhooks and close T-074 by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/84
+
+**Full Changelog**: https://github.com/cable8mm/portone-php/compare/v0.9.0...v0.10.0
+
 ## v0.9.0 - 2026-12-09
 
 `PortOneClient::$subscription` adds the PortOne subscription API: `SubscriptionClient` with the `customer`, `product`, `discount`, `invoice`, and `invoiceEmailTemplate` sub-clients, 49 operations with sync and Async methods (FR-040). The OpenAPI snapshot is refreshed to 196 operations.
