@@ -695,3 +695,24 @@
     - Request bodies with at least one field are encoded exactly as before.
     - The live E2E matrix records no 400 INVALID_REQUEST caused by encoding an empty request body as an empty JSON array.
     - Unit tests and format checks pass.
+
+- [ ] T-073 Observe the subscription webhooks at the live boundary
+  - Satisfies: PRODUCT_SPEC.md External Systems (PortOne V2 subscription webhooks), FR-041
+  - Depends on: none
+  - External boundary: yes
+  - Acceptance criteria:
+    - An executable probe drives a test-store subscription (customer, product, subscription, `chargeTestSubscription` with and without `simulateFailure`) and receives the resulting webhooks at a receiver that verifies them with `WebhookVerifier` and the real webhook secret.
+    - The observation records, per received type, the top-level keys, the `data` keys, and the timestamp format, including `Invoice.PaymentFailed`.
+    - Sanitized bodies of the received types are stored for regression tests.
+    - The [UNVERIFIED] mark is cleared only after human confirmation.
+
+- [ ] T-074 Typed subscription webhooks
+  - Satisfies: PRODUCT_SPEC.md EL-017, FR-016, FR-017, FR-041, AC-010, AC-011, AC-034
+  - Depends on: T-073
+  - External boundary: yes
+  - Acceptance criteria:
+    - `WebhookVerifier::verify()` returns `WebhookCustomer`, `WebhookSubscription`, or `WebhookInvoice` for a verified body of each family, with type, timestamp, and data identifiers as observed in T-073.
+    - `Transaction.*` and `BillingKey.*` results are unchanged, and any other type still returns `UnrecognizedWebhook`.
+    - Unit tests use only the bodies recorded in T-073.
+    - A live E2E check verifies a webhook delivered by PortOne for each observed family.
+    - Unit tests and format checks pass.

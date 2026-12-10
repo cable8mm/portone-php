@@ -83,6 +83,19 @@
 - Observed live (one read operation per category, 2026-12-09): a request without the authentication of FR-012 is rejected with HTTP 401 and error type `UNAUTHORIZED`.
 - Observed live (one read operation per category, 2026-12-09): a request with the authentication of FR-012 succeeds at the default origin https://api.portone.io.
 
+### PortOne V2 subscription webhooks [UNVERIFIED]
+
+- Documented by the PortOne guide https://developers.portone.io/opi/ko/extra/subscription/webhook?v=v2 (read 2026-12-10):
+  - Types of the Customer family: `Customer.Created`, `Customer.Updated`, `Customer.PaymentMethodRegistered`, `Customer.PaymentMethodRevoked`.
+  - Types of the Subscription family: `Subscription.Created`, `Subscription.Updated`, `Subscription.Activated`, `Subscription.Incomplete`, `Subscription.Paused`, `Subscription.Resumed`, `Subscription.DiscountAdded`, `Subscription.DiscountRemoved`, `Subscription.Ended`.
+  - Types of the Invoice family: `Invoice.Paid`, `Invoice.PaymentFailed`, `Invoice.Canceled`, `Invoice.Regenerated`, `Invoice.PaymentRefunded`.
+  - The body carries `type`, `timestamp` (RFC 3339), and `data`.
+  - `data` carries only identifiers: `customerId` for the Customer family; `subscriptionId` and `customerId` for the Subscription family; `invoiceId`, `subscriptionId`, and `customerId` for the Invoice family. The guide's sample body also carries `storeId`.
+  - The webhooks are sent to the existing V2 webhook URL only when the webhook version is `2024-04-25`, and are signed by the same rule as the other V2 webhooks.
+  - The same webhook can arrive more than once.
+  - A failed invoice is not retried automatically.
+- Not yet observed live. The mark is cleared after a live observation and human confirmation.
+
 ### PortOne browser SDK billing-key issuance
 
 - Documented by the browser SDK type definitions (`@portone/browser-sdk` 0.1.13, `IssueBillingKeyRequest`, `IssueBillingKeyResponse`, `PaymentRequestUnionEasyPay`, `IssueBillingKeyRequestUnionEasyPay`):
@@ -202,6 +215,7 @@
 - FR-038: Every response model returned by an operation MUST expose `data`, the decoded response body as a string-keyed array, next to its typed properties. Reading `data` MUST NOT throw.
 - FR-039: BrowserPaymentRequest MUST accept customerName as an optional string, returned by toArray under `customer.fullName` next to `customer.customerId` when both are set, or alone in `customer` when customerId is unset.
 - FR-040: SubscriptionClient MUST expose the accessors customer, product, discount, invoice, and invoiceEmailTemplate, returning the clients in EL-029.
+- FR-041: WebhookVerifier.verify MUST return a WebhookCustomer for a verified webhook of a Customer family type, a WebhookSubscription for a Subscription family type, and a WebhookInvoice for an Invoice family type (see External Systems, PortOne V2 subscription webhooks). Each exposes type, timestamp, and data; data exposes the identifiers of its family.
 
 ## User Flows
 
@@ -279,3 +293,4 @@
 - AC-031: Model\Payment exposes receiptUrl matching the lookup response, and null when it is absent. Verifies FR-037.
 - AC-032: BrowserPaymentRequest with customerName returns toArray with `customer.fullName` holding the given name, next to `customer.customerId` when customerId is set; without customerName, `customer` carries no fullName. Verifies FR-039.
 - AC-033: SubscriptionClient exposes the five accessors of FR-040. Verifies FR-040.
+- AC-034: WebhookVerifier.verify with a valid signature and a recorded live body of each subscription webhook family returns WebhookCustomer, WebhookSubscription, or WebhookInvoice with type, timestamp, and data identifiers matching the body; a type outside the three families still returns UnrecognizedWebhook. Verifies FR-041, FR-017.
