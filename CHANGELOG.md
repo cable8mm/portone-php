@@ -1,5 +1,22 @@
 # Release Notes
 
+## v0.11.0 - 2026-12-14
+
+New `ExplicitNull::value()` sends a request field as JSON `null` (FR-042). `updateSubscription` and `updateSubscriptionAsync` accept it for `endDate`, which makes the subscription open-ended again:
+
+```php
+$client->subscription->updateSubscription($subscriptionId, endDate: ExplicitNull::value());
+```
+A PHP `null` or an omitted parameter is still left out of the request (FR-043), so existing calls behave as before. A live E2E check cleared the endDate of a test-store subscription.
+
+No breaking changes.
+
+### What's Changed
+
+* feat: send explicit null request values with ExplicitNull (T-075) by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/85
+
+**Full Changelog**: https://github.com/cable8mm/portone-php/compare/v0.10.0...v0.11.0
+
 ## v0.10.0 - 2026-12-10
 
 `WebhookVerifier::verify()` now returns typed PortOne subscription webhooks (webhook version `2024-04-25`), chosen by type prefix (FR-041):
