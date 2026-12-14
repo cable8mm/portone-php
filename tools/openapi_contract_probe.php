@@ -56,6 +56,9 @@ function schemaFields(array $document, mixed $schema): array
     ];
 }
 
+/** Operation parameters that accept ExplicitNull (PRODUCT_SPEC FR-042). */
+const EXPLICIT_NULL_PARAMETERS = ['updateSubscription.endDate'];
+
 function openApiPhpType(array $document, mixed $schema): ?string
 {
     $schema = resolveSchema($document, $schema);
@@ -356,6 +359,10 @@ foreach ($operations as $operationId => $operation) {
         foreach ($expectedTypes as $parameter => $expectedType) {
             $actualType = $actualTypes[$parameter] ?? 'mixed';
             $expectedNullableType = '?'.$expectedType;
+            // FR-042: a parameter whose OpenAPI description gives null a meaning also accepts ExplicitNull.
+            if (in_array($operationId.'.'.$parameter, EXPLICIT_NULL_PARAMETERS, true)) {
+                $expectedNullableType = $expectedType.'|ExplicitNull|null';
+            }
             if ($actualType !== $expectedNullableType) {
                 $typeMismatches[] = $parameter.' (expected '.$expectedNullableType.', got '.$actualType.')';
             }

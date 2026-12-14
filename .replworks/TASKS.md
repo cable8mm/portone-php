@@ -716,3 +716,13 @@
     - Unit tests use only the bodies recorded in T-073.
     - A live E2E check verifies a webhook delivered by PortOne for each observed family.
     - Unit tests and format checks pass.
+
+- [x] T-075 Explicit null request values
+  - Satisfies: PRODUCT_SPEC.md EL-030, FR-010, FR-042, FR-043, AC-008, AC-035; ARCHITECTURE.md Operation flow, COMP-002
+  - Depends on: T-074
+  - External boundary: yes
+  - Acceptance criteria:
+    - `ExplicitNull::value()` passed as updateSubscription endDate (sync and async) sends `"endDate": null`; a PHP null or an omitted parameter is still left out of every request.
+    - The OpenAPI signature check accepts `string|ExplicitNull|null` for endDate only.
+    - A live E2E check sets endDate of a test-store subscription to tomorrow, sends ExplicitNull, and reads the subscription back without endDate; everything it created is cleaned up.
+    - Unit tests, format checks, and both OpenAPI contract checks pass.
