@@ -198,6 +198,25 @@ final class SubscriptionOperationsTest extends TestCase
         self::assertSame(ExplicitNull::value(), ExplicitNull::value());
     }
 
+    public function test_invoice_email_template_creation_sends_the_observed_from_email(): void
+    {
+        // FR-044: the response shape is the one recorded live on 2026-12-14 ({ invoiceEmailTemplate }).
+        $body = '{"invoiceEmailTemplate":{"id":"invoice-email-template-id","name":"T","senders":{"koKr":{"companyName":"T"}},"fromEmail":{"type":"PORTONE"},"events":["PAID"],"isActive":false}}';
+        $history = [];
+        $client = $this->client([new Response(200, [], $body), new Response(200, [], $body), new Response(200, [], $body)], $history);
+        $senders = ['koKr' => ['companyName' => 'T']];
+
+        $created = $client->subscription->invoiceEmailTemplate->createSubscriptionInvoiceEmailTemplate(name: 'T', senders: $senders, events: ['PAID'], fromEmail: ['type' => 'PORTONE']);
+        $client->subscription->invoiceEmailTemplate->createSubscriptionInvoiceEmailTemplateAsync(name: 'T', senders: $senders, events: ['PAID'], fromEmail: ['type' => 'PORTONE'])->wait();
+        $client->subscription->invoiceEmailTemplate->createSubscriptionInvoiceEmailTemplate(name: 'T', senders: $senders, events: ['PAID']);
+
+        self::assertSame(['type' => 'PORTONE'], $created->data['invoiceEmailTemplate']['fromEmail']);
+        self::assertSame(['POST', '/invoice-email-templates'], [$history[0]['request']->getMethod(), $history[0]['request']->getUri()->getPath()]);
+        self::assertSame('{"name":"T","senders":{"koKr":{"companyName":"T"}},"events":["PAID"],"fromEmail":{"type":"PORTONE"}}', (string) $history[0]['request']->getBody());
+        self::assertSame((string) $history[0]['request']->getBody(), (string) $history[1]['request']->getBody());
+        self::assertSame('{"name":"T","senders":{"koKr":{"companyName":"T"}},"events":["PAID"]}', (string) $history[2]['request']->getBody());
+    }
+
     private function client(array $responses, array &$history = []): PortOneClient
     {
         $stack = HandlerStack::create(new MockHandler($responses));

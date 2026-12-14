@@ -59,6 +59,9 @@ function schemaFields(array $document, mixed $schema): array
 /** Operation parameters that accept ExplicitNull (PRODUCT_SPEC FR-042). */
 const EXPLICIT_NULL_PARAMETERS = ['updateSubscription.endDate'];
 
+// FR-044: request body fields the API requires but the OpenAPI document does not declare, with their PHP types.
+const OBSERVED_BODY_PARAMETERS = ['createSubscriptionInvoiceEmailTemplate' => ['fromEmail' => 'array']];
+
 function openApiPhpType(array $document, mixed $schema): ?string
 {
     $schema = resolveSchema($document, $schema);
@@ -334,6 +337,9 @@ foreach ($operationIds as $operationId) {
 
 $signatureComparison = [];
 foreach ($operations as $operationId => $operation) {
+    $observedBody = OBSERVED_BODY_PARAMETERS[$operationId] ?? [];
+    $operation['inputs']['body']['all'] = array_values(array_unique(array_merge($operation['inputs']['body']['all'], array_keys($observedBody))));
+    $operation['inputs']['types']['body'] = array_merge($operation['inputs']['types']['body'], $observedBody);
     $expectedParameters = array_values(array_unique(array_merge(
         $operation['inputs']['parameters']['path'],
         $operation['inputs']['parameters']['query'],

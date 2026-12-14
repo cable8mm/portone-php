@@ -194,7 +194,7 @@
 
 - Each Operation MUST have exactly one Operation Definition, owned by exactly one Client.
 - Operation Definitions MUST be static declarations. Components MUST NOT discover Operations at runtime.
-- The Operation set, operationIds, paths, methods, parameter names, request bodies, and response schemas MUST equal those of the OpenAPI document.
+- The Operation set, operationIds, paths, methods, parameter names, request bodies, and response schemas MUST equal those of the OpenAPI document, except the parameters that FR-044 adds from a live observation.
 - Behavior the OpenAPI document does not express, including error semantics, MUST follow the PortOne API documentation.
 - Where the OpenAPI document and the PortOne API documentation differ, the documentation MUST win for behavior and the conflict MUST be recorded for resolution.
 - Authentication MUST be attached by COMP-003 on every request whose Operation Definition requires it, using the scheme "Authorization: PortOne {apiSecret}".

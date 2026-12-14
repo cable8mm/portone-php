@@ -82,6 +82,7 @@
 - The official OpenAPI document declares no `security` requirement on any subscription operation, while every other authenticated operation declares `bearerJwt` and `portOne`.
 - Observed live (one read operation per category, 2026-12-09): a request without the authentication of FR-012 is rejected with HTTP 401 and error type `UNAUTHORIZED`.
 - Observed live (one read operation per category, 2026-12-09): a request with the authentication of FR-012 succeeds at the default origin https://api.portone.io.
+- Observed live (2026-12-14): createSubscriptionInvoiceEmailTemplate is refused with HTTP 400 `INVALID_REQUEST` unless the body carries a top-level `fromEmail`, which the official OpenAPI document does not declare. `fromEmail` is an object discriminated by `type`; `{"type": "PORTONE"}` is accepted and returned on the created template.
 
 ### PortOne V2 subscription webhooks
 
@@ -162,7 +163,7 @@
 - FR-007: Every client in EL-002 to EL-015, EL-022, EL-028, and EL-029 MUST be constructible on its own with apiSecret as its only configuration value.
 - FR-008: The library MUST expose one method for each OpenAPI operation.
 - FR-009: Every operation method MUST use the OpenAPI `operationId` in camelCase.
-- FR-010: Every operation method MUST accept the named parameters and request body fields defined by the OpenAPI operation.
+- FR-010: Every operation method MUST accept the named parameters and request body fields defined by the OpenAPI operation, and the parameters of FR-044.
 - FR-011: Every operation method MUST return a typed object representing the PortOne V2 REST API response.
 - FR-012: Every operation method MUST send an authenticated request to the PortOne V2 REST API without the caller handling access tokens.
 - FR-013: Every synchronous operation method MUST block until the response is received or a timeout occurs.
@@ -224,6 +225,7 @@
 - FR-041: WebhookVerifier.verify MUST return a WebhookCustomer for a verified webhook of a Customer family type, a WebhookSubscription for a Subscription family type, and a WebhookInvoice for an Invoice family type (see External Systems, PortOne V2 subscription webhooks). Each exposes type, timestamp, and data; data exposes storeId and the identifiers of its family, and discountId on the Subscription family (null when absent).
 - FR-042: An operation parameter whose OpenAPI description gives sending null a meaning (updateSubscription endDate) MUST accept EL-030, and the request body MUST then carry that field with the JSON value null.
 - FR-043: An operation parameter passed as PHP null or not passed MUST be left out of the request.
+- FR-044: createSubscriptionInvoiceEmailTemplate and its Async counterpart MUST also accept fromEmail (array), not declared by the OpenAPI document, and MUST send it as the request body field fromEmail.
 
 ## User Flows
 
@@ -271,7 +273,7 @@
 - AC-005: B2bClient exposes the two accessors of FR-006. Verifies FR-006.
 - AC-006: Each client in EL-002 to EL-015, EL-022, EL-028, and EL-029 constructs on its own with apiSecret. Verifies FR-007.
 - AC-007: The set of public operation method names equals the set of OpenAPI operationIds, in camelCase. Verifies FR-008, FR-009.
-- AC-008: For each operation, the named parameters and request body fields equal the OpenAPI contract. Verifies FR-010.
+- AC-008: For each operation, the named parameters and request body fields equal the OpenAPI contract. Each method also accepts the parameters of FR-044. Verifies FR-010.
 - AC-009: An operation call against a mocked PortOne V2 REST API returns a typed object whose fields equal the mocked response. Verifies FR-011, FR-012, FR-013.
 - AC-010: WebhookVerifier.verify with a valid signature and a known type returns the typed object for that type. Verifies FR-014, FR-015, FR-016.
 - AC-011: WebhookVerifier.verify with a valid signature and an unknown type returns an UnrecognizedWebhook exposing the decoded body. Verifies FR-017, FR-018.
@@ -303,3 +305,4 @@
 - AC-033: SubscriptionClient exposes the five accessors of FR-040. Verifies FR-040.
 - AC-034: WebhookVerifier.verify with a valid signature and a recorded live body of each subscription webhook family returns WebhookCustomer, WebhookSubscription, or WebhookInvoice with type, timestamp, and data identifiers matching the body; a type outside the three families still returns UnrecognizedWebhook. Verifies FR-041, FR-017.
 - AC-035: updateSubscription with endDate EL-030 sends a body whose endDate is null; with endDate not passed the body has no endDate; on a live subscription whose endDate was set, the call leaves the subscription without endDate. Verifies FR-042, FR-043.
+- AC-036: createSubscriptionInvoiceEmailTemplate with fromEmail sends a body carrying fromEmail; on the live API a template created with fromEmail `{"type": "PORTONE"}` is returned with that fromEmail and is then deleted. Verifies FR-044.
