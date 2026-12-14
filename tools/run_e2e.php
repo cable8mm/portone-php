@@ -43,6 +43,7 @@ $probes = [
     'tools/portone_payment_schedule_probe.php',
     'tools/portone_subscription_webhook_probe.php',
     'tools/portone_explicit_null_probe.php',
+    'tools/portone_invoice_email_template_probe.php',
     'tools/portone_partial_cancellation_probe.php',
     'tools/portone_duplicate_and_timeout_probe.php',
 ];

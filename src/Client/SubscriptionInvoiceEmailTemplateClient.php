@@ -46,10 +46,11 @@ final class SubscriptionInvoiceEmailTemplateClient extends AbstractClient
      * @param  string|null  $logoImageUrl  로고 이미지 주소: 메일 상단에 표시할 로고 이미지 주소입니다. 인증 없이 열리는 https 주소를 입력해 주세요. 가로 100px, 세로 24px 영역에 비율을 유지해 표시됩니다.
      * @param  array<string, mixed>|null  $senders  발신자 정보: 메일 언어별 발신자 정보 영어·일본어 정보가 없거나 필드가 비어 있으면 한국어 값을 씁니다.
      * @param  array<string, mixed>|null  $events  보낼 메일 유형
+     * @param  array<string, mixed>|null  $fromEmail  발신 메일 주소: OpenAPI 문서에는 없지만 API가 요구합니다(FR-044). {"type": "PORTONE"}이 받아들여집니다.
      */
-    public function createSubscriptionInvoiceEmailTemplate(?string $storeId = null, ?string $name = null, ?string $logoImageUrl = null, ?array $senders = null, ?array $events = null): Model\CreateSubscriptionInvoiceEmailTemplateResponse
+    public function createSubscriptionInvoiceEmailTemplate(?string $storeId = null, ?string $name = null, ?string $logoImageUrl = null, ?array $senders = null, ?array $events = null, ?array $fromEmail = null): Model\CreateSubscriptionInvoiceEmailTemplateResponse
     {
-        return $this->callOperation('createSubscriptionInvoiceEmailTemplate', 'POST', '/invoice-email-templates', ['storeId' => $storeId, 'name' => $name, 'logoImageUrl' => $logoImageUrl, 'senders' => $senders, 'events' => $events], Model\CreateSubscriptionInvoiceEmailTemplateResponse::class, true);
+        return $this->callOperation('createSubscriptionInvoiceEmailTemplate', 'POST', '/invoice-email-templates', ['storeId' => $storeId, 'name' => $name, 'logoImageUrl' => $logoImageUrl, 'senders' => $senders, 'events' => $events, 'fromEmail' => $fromEmail], Model\CreateSubscriptionInvoiceEmailTemplateResponse::class, true);
     }
 
     /**
@@ -62,10 +63,11 @@ final class SubscriptionInvoiceEmailTemplateClient extends AbstractClient
      * @param  string|null  $logoImageUrl  로고 이미지 주소: 메일 상단에 표시할 로고 이미지 주소입니다. 인증 없이 열리는 https 주소를 입력해 주세요. 가로 100px, 세로 24px 영역에 비율을 유지해 표시됩니다.
      * @param  array<string, mixed>|null  $senders  발신자 정보: 메일 언어별 발신자 정보 영어·일본어 정보가 없거나 필드가 비어 있으면 한국어 값을 씁니다.
      * @param  array<string, mixed>|null  $events  보낼 메일 유형
+     * @param  array<string, mixed>|null  $fromEmail  발신 메일 주소: OpenAPI 문서에는 없지만 API가 요구합니다(FR-044). {"type": "PORTONE"}이 받아들여집니다.
      */
-    public function createSubscriptionInvoiceEmailTemplateAsync(?string $storeId = null, ?string $name = null, ?string $logoImageUrl = null, ?array $senders = null, ?array $events = null): Future
+    public function createSubscriptionInvoiceEmailTemplateAsync(?string $storeId = null, ?string $name = null, ?string $logoImageUrl = null, ?array $senders = null, ?array $events = null, ?array $fromEmail = null): Future
     {
-        return $this->callOperationAsync('createSubscriptionInvoiceEmailTemplate', 'POST', '/invoice-email-templates', ['storeId' => $storeId, 'name' => $name, 'logoImageUrl' => $logoImageUrl, 'senders' => $senders, 'events' => $events], Model\CreateSubscriptionInvoiceEmailTemplateResponse::class, true);
+        return $this->callOperationAsync('createSubscriptionInvoiceEmailTemplate', 'POST', '/invoice-email-templates', ['storeId' => $storeId, 'name' => $name, 'logoImageUrl' => $logoImageUrl, 'senders' => $senders, 'events' => $events, 'fromEmail' => $fromEmail], Model\CreateSubscriptionInvoiceEmailTemplateResponse::class, true);
     }
 
     /**

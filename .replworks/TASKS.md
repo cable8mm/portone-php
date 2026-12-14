@@ -726,3 +726,13 @@
     - The OpenAPI signature check accepts `string|ExplicitNull|null` for endDate only.
     - A live E2E check sets endDate of a test-store subscription to tomorrow, sends ExplicitNull, and reads the subscription back without endDate; everything it created is cleaned up.
     - Unit tests, format checks, and both OpenAPI contract checks pass.
+
+- [x] T-076 Invoice email template fromEmail
+  - Satisfies: PRODUCT_SPEC.md FR-010, FR-044, AC-008, AC-036; ARCHITECTURE.md Operation Definitions
+  - Depends on: T-075
+  - External boundary: yes
+  - Acceptance criteria:
+    - createSubscriptionInvoiceEmailTemplate (sync and async) accepts fromEmail and sends it as the body field fromEmail; without it the body has no fromEmail.
+    - The OpenAPI signature check accepts fromEmail on createSubscriptionInvoiceEmailTemplate only.
+    - A live E2E check creates a template with fromEmail `{"type": "PORTONE"}`, reads fromEmail back, and deletes the template.
+    - Unit tests, format checks, and both OpenAPI contract checks pass.
