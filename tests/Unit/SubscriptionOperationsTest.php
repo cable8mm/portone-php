@@ -6,6 +6,7 @@ namespace Cable8mm\PortonePhp\Tests\Unit;
 
 use Cable8mm\PortonePhp\Client\PortOneClient;
 use Cable8mm\PortonePhp\Exception\UnauthorizedException;
+use Cable8mm\PortonePhp\ExplicitNull;
 use Cable8mm\PortonePhp\Http\RequestExecutor;
 use Cable8mm\PortonePhp\Model\ArchiveSubscriptionProductResponse;
 use Cable8mm\PortonePhp\Model\CreateSubscriptionCustomerResponse;
@@ -16,6 +17,7 @@ use Cable8mm\PortonePhp\Model\GetSubscriptionsResponse;
 use Cable8mm\PortonePhp\Model\PreRegisterSubscriptionResponse;
 use Cable8mm\PortonePhp\Model\RemoveSubscriptionDiscountResponse;
 use Cable8mm\PortonePhp\Model\UpdateSubscriptionDiscountResponse;
+use Cable8mm\PortonePhp\Model\UpdateSubscriptionResponse;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
@@ -173,6 +175,29 @@ final class SubscriptionOperationsTest extends TestCase
      * @param  list<Response>  $responses
      * @param  array<int, array<string, mixed>>  $history
      */
+    public function test_explicit_null_sends_end_date_as_json_null_and_php_null_leaves_it_out(): void
+    {
+        // The response shape is UpdateSubscriptionResponse of the OpenAPI document: { subscription }.
+        $history = [];
+        $client = $this->client([
+            new Response(200, [], '{"subscription":{"id":"subscription-id"}}'),
+            new Response(200, [], '{"subscription":{"id":"subscription-id"}}'),
+            new Response(200, [], '{"subscription":{"id":"subscription-id"}}'),
+        ], $history);
+
+        $updated = $client->subscription->updateSubscription('subscription-id', endDate: ExplicitNull::value());
+        $client->subscription->updateSubscriptionAsync('subscription-id', endDate: ExplicitNull::value())->wait();
+        $client->subscription->updateSubscription('subscription-id', endDate: null, sendInvoiceEmail: false);
+
+        self::assertInstanceOf(UpdateSubscriptionResponse::class, $updated);
+        self::assertSame('PATCH', $history[0]['request']->getMethod());
+        self::assertSame('/subscriptions/subscription-id', $history[0]['request']->getUri()->getPath());
+        self::assertSame('{"endDate":null}', (string) $history[0]['request']->getBody());
+        self::assertSame('{"endDate":null}', (string) $history[1]['request']->getBody());
+        self::assertSame('{"sendInvoiceEmail":false}', (string) $history[2]['request']->getBody());
+        self::assertSame(ExplicitNull::value(), ExplicitNull::value());
+    }
+
     private function client(array $responses, array &$history = []): PortOneClient
     {
         $stack = HandlerStack::create(new MockHandler($responses));

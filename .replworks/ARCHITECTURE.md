@@ -40,7 +40,7 @@
 
 - Caller calls an Operation on a Client with named parameters.
 - The Client selects the Operation Definition of that Operation.
-- The Client builds a Request Description from the Operation Definition and the parameters.
+- The Client builds a Request Description from the Operation Definition and the parameters: a PHP null parameter is left out, and an ExplicitNull parameter is written as the JSON value null.
 - The Client gives the Request Description to the Request Executor.
 - The Request Executor attaches the authentication header per the Operation Definition, applies the fixed timeouts, and sends the request once.
 - The Request Executor returns a Raw Response to the Client.

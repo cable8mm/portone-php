@@ -138,6 +138,7 @@
 - EL-022: CommonClient, CheckoutClient, PaymentSessionClient. Purpose: common bank, checkout profile, and payment session operations. User actions: construct with apiSecret; call their operations.
 - EL-028: SubscriptionClient. Purpose: subscription operations. User actions: construct with apiSecret; call subscription operations; read the accessors customer, product, discount, invoice, invoiceEmailTemplate.
 - EL-029: SubscriptionCustomerClient, SubscriptionProductClient, SubscriptionDiscountClient, SubscriptionInvoiceClient, SubscriptionInvoiceEmailTemplateClient. Purpose: subscription sub-clients. User actions: construct with apiSecret; call their operations.
+- EL-030: ExplicitNull. Purpose: mark an operation parameter to be sent as the JSON value null. User actions: call ExplicitNull::value(); pass the result as an operation parameter that accepts it.
 - EL-016: WebhookVerifier. Purpose: webhook verification. User actions: construct with webhookSecret; call verify with body, msgId, msgSignature, msgTimestamp.
 - EL-017: Webhook types. Purpose: typed representation of a verified webhook. User actions: check the type of the returned object; read its fields.
 - EL-023: WebhookSigner. Purpose: webhook signing for testing and local checks. User actions: construct with webhookSecret; call sign with msgId, timestamp, body; call headers with body and optional msgId and timestamp.
@@ -221,6 +222,8 @@
 - FR-039: BrowserPaymentRequest MUST accept customerName as an optional string, returned by toArray under `customer.fullName` next to `customer.customerId` when both are set, or alone in `customer` when customerId is unset.
 - FR-040: SubscriptionClient MUST expose the accessors customer, product, discount, invoice, and invoiceEmailTemplate, returning the clients in EL-029.
 - FR-041: WebhookVerifier.verify MUST return a WebhookCustomer for a verified webhook of a Customer family type, a WebhookSubscription for a Subscription family type, and a WebhookInvoice for an Invoice family type (see External Systems, PortOne V2 subscription webhooks). Each exposes type, timestamp, and data; data exposes storeId and the identifiers of its family, and discountId on the Subscription family (null when absent).
+- FR-042: An operation parameter whose OpenAPI description gives sending null a meaning (updateSubscription endDate) MUST accept EL-030, and the request body MUST then carry that field with the JSON value null.
+- FR-043: An operation parameter passed as PHP null or not passed MUST be left out of the request.
 
 ## User Flows
 
@@ -299,3 +302,4 @@
 - AC-032: BrowserPaymentRequest with customerName returns toArray with `customer.fullName` holding the given name, next to `customer.customerId` when customerId is set; without customerName, `customer` carries no fullName. Verifies FR-039.
 - AC-033: SubscriptionClient exposes the five accessors of FR-040. Verifies FR-040.
 - AC-034: WebhookVerifier.verify with a valid signature and a recorded live body of each subscription webhook family returns WebhookCustomer, WebhookSubscription, or WebhookInvoice with type, timestamp, and data identifiers matching the body; a type outside the three families still returns UnrecognizedWebhook. Verifies FR-041, FR-017.
+- AC-035: updateSubscription with endDate EL-030 sends a body whose endDate is null; with endDate not passed the body has no endDate; on a live subscription whose endDate was set, the call leaves the subscription without endDate. Verifies FR-042, FR-043.

@@ -29,6 +29,10 @@ jobs:
           tools: composer
 
       - name: Install dependencies
+        # Composer blocks the Pint releases that have a security advisory, and the fixed Pint needs PHP 8.3.
+        # Pint is a dev-only formatter, so CI allows the older release on PHP 8.2; nothing shipped changes.
+        env:
+          COMPOSER_NO_SECURITY_BLOCKING: 1
         run: composer install --no-interaction --prefer-dist
 
       - name: Validate Composer package

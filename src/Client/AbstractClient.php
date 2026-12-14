@@ -12,6 +12,7 @@ use Cable8mm\PortonePhp\Exception\PortOneException;
 use Cable8mm\PortonePhp\Exception\UnauthorizedException;
 use Cable8mm\PortonePhp\Exception\UnknownException;
 use Cable8mm\PortonePhp\Exception\UnrecognizedResponseException;
+use Cable8mm\PortonePhp\ExplicitNull;
 use Cable8mm\PortonePhp\Http\RequestExecutor;
 use Psr\Http\Message\ResponseInterface;
 
@@ -310,7 +311,7 @@ abstract class AbstractClient
         string $path,
         bool $requestBody,
     ): array {
-        $parameters = array_filter($parameters, static fn (mixed $value): bool => $value !== null);
+        $parameters = self::sentValues($parameters);
 
         if ($requestBody) {
             if ($method !== 'GET') {
@@ -334,8 +335,8 @@ abstract class AbstractClient
      */
     private function optionsWithQueryAndBody(array &$query, array $body): array
     {
-        $query = array_filter($query, static fn (mixed $value): bool => $value !== null);
-        $body = array_filter($body, static fn (mixed $value): bool => $value !== null);
+        $query = self::sentValues($query);
+        $body = self::sentValues($body);
 
         $options = [];
         if ($query !== []) {
@@ -355,14 +356,27 @@ abstract class AbstractClient
      */
     private function optionsWithQueryRequestBody(array &$query, array $body): array
     {
-        $query = array_filter($query, static fn (mixed $value): bool => $value !== null);
-        $body = array_filter($body, static fn (mixed $value): bool => $value !== null);
+        $query = self::sentValues($query);
+        $body = self::sentValues($body);
 
         return [
             'query' => $query + [
                 'requestBody' => self::encodeRequestBody($body),
             ],
         ];
+    }
+
+    /**
+     * PHP null인 값은 빼고, ExplicitNull은 JSON null로 보낼 null로 바꿉니다.
+     *
+     * @param  array<string,mixed>  $values
+     * @return array<string,mixed>
+     */
+    private static function sentValues(#[\SensitiveParameter] array $values): array
+    {
+        $values = array_filter($values, static fn (mixed $value): bool => $value !== null);
+
+        return array_map(static fn (mixed $value): mixed => $value instanceof ExplicitNull ? null : $value, $values);
     }
 
     /**
