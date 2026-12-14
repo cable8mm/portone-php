@@ -1,5 +1,13 @@
 # Release Notes
 
+## v0.12.0 - 2026-12-14
+
+### What's Changed
+
+* feat: send fromEmail when creating invoice email templates (T-076) by [@replworks-bot](https://github.com/replworks-bot) in https://github.com/cable8mm/portone-php/pull/86
+
+**Full Changelog**: https://github.com/cable8mm/portone-php/compare/v0.11.0...v0.12.0
+
 ## v0.11.0 - 2026-12-14
 
 New `ExplicitNull::value()` sends a request field as JSON `null` (FR-042). `updateSubscription` and `updateSubscriptionAsync` accept it for `endDate`, which makes the subscription open-ended again:
